@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЗефирОлька — Ольга Акулова • Домашние десерты на заказ</title>
+    <meta name="description" content="Домашние десерты на заказ от Ольги Акуловой: нежный натуральный зефир на фруктово-ягодном пюре и капкейки с начинкой. Самовывоз из Хомутово и доставка.">
+
+    <!-- Подключение элегантных шрифтов Google Fonts: Cormorant Garamond для заголовков и Montserrat для текста -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Настройка палитры и шрифтов в Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FDF9F6',
+                        creamDark: '#F5ECE6',
+                        blush: '#F9E6E9',
+                        berry: '#D97B8A',
+                        berryDark: '#B55464',
+                        choco: '#2E2326',
+                        chocoLight: '#635156',
+                        sage: '#E9EFEA',
+                        sageText: '#47634D'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 35px -10px rgba(46, 35, 38, 0.08)',
+                        'card': '0 14px 40px -12px rgba(181, 84, 100, 0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FDF9F6;
+            color: #2E2326;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-serif-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: translateY(12px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .animate-card {
+            animation: fadeInScale 0.35s ease-out forwards;
+        }
+
+        .hero-blob {
+            background: radial-gradient(circle, rgba(217,123,138,0.16) 0%, rgba(253,249,246,0) 70%);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-berry selection:text-white">
+
+    <!-- =====================================================================
+         1. ШАПКА САЙТА (HEADER)
+         ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-berry/15 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Логотип и название мастерской -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-blush flex items-center justify-center text-berryDark shadow-sm group-hover:scale-105 transition-transform">
+                        <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18 5C20.5 5 22.5 8.5 22.5 11.5C25.5 10.5 29.5 12 30.2 14.5C31 17 28 20 25.2 21C27.5 23.2 27.5 27.2 25.3 28.8C23.1 30.4 19.8 28.5 18 26C16.2 28.5 12.9 30.4 10.7 28.8C8.5 27.2 8.5 23.2 10.8 21C8 20 5 17 5.8 14.5C6.5 12 10.5 10.5 13.5 11.5C13.5 8.5 15.5 5 18 5Z" fill="#D97B8A" fill-opacity="0.22" stroke="#B55464" stroke-width="1.6"/>
+                            <circle cx="18" cy="18" r="3.5" fill="#B55464"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block font-serif-title text-2xl font-bold leading-none text-choco tracking-tight">ЗефирОлька</span>
+                        <span class="block text-[11px] uppercase tracking-[0.18em] text-berryDark font-medium mt-1">Ольга Акулова • Десерты на заказ</span>
+                    </div>
+                </a>
+
+                <!-- Навигация для десктопа -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-chocoLight">
+                    <a href="#catalog" class="hover:text-berryDark transition-colors">Каталог</a>
+                    <a href="#ingredients" class="hover:text-berryDark transition-colors">О десертах</a>
+                    <a href="#how-to-order" class="hover:text-berryDark transition-colors">Условия заказа</a>
+                    <a href="#delivery" class="hover:text-berryDark transition-colors">Доставка и чек</a>
+                </nav>
+
+                <!-- Кнопки соцсетей и корзины в шапке -->
+                <div class="flex items-center gap-2.5">
+                    <a href="https://max.ru/join/pV0X9xowz4n7GWnn9qM5GAR1dKyRQH72LrSP0ItZTxo" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 bg-[#F2EFFF] hover:bg-[#E5E0FF] text-[#4C3AE3] border border-[#4C3AE3]/20 px-3.5 py-2 rounded-full text-xs font-semibold transition-all">
+                        <span>MAX</span>
+                    </a>
+                    <a href="https://t.me/+wyxXWGnmsrk0NGIy" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 bg-[#EBF7FD] hover:bg-[#DCF1FC] text-[#1E88C7] border border-[#229ED9]/20 px-3.5 py-2 rounded-full text-xs font-semibold transition-all">
+                        <span>Telegram</span>
+                    </a>
+                    <button onclick="openCart()" class="relative flex items-center gap-2.5 bg-white hover:bg-blush/50 border border-berry/25 text-choco px-4 py-2.5 rounded-full shadow-soft transition-all active:scale-95">
+                        <svg class="w-5 h-5 text-berryDark" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                        <span class="hidden lg:inline text-sm font-medium">Корзина</span>
+                        <span id="header-cart-total" class="text-xs font-semibold text-berryDark hidden sm:inline">0 ₽</span>
+                        <span id="header-cart-badge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-bold text-white bg-berryDark rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. ГЛАВНЫЙ ЭКРАН (HERO-БЛОК)
+         ===================================================================== -->
+    <section class="relative pt-10 pb-16 lg:pt-16 lg:pb-24 overflow-hidden">
+        <div class="hero-blob absolute -top-24 -right-24 w-[520px] h-[520px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Левая текстовая колонка -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blush/80 text-berryDark text-xs font-semibold tracking-wide uppercase mb-6">
+                        <span>✨ Домашние десерты на заказ • Ручная работа</span>
+                    </div>
+
+                    <h1 class="font-serif-title text-4xl sm:text-5xl lg:text-6xl font-bold text-choco leading-[1.08] mb-6">
+                        Нежный натуральный зефир и капкейки с начинкой
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-chocoLight leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8 font-normal">
+                        Готовлю с душой из натуральных и свежих ингредиентов. Каждый набор бережно упакован в подарочную коробку с лентой — упаковка уже включена в стоимость.
+                    </p>
+
+                    <!-- Кнопки призыва к действию (Каталог + MAX + Telegram) -->
+                    <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3.5">
+                        <a href="#catalog" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-berryDark hover:bg-berry text-white font-semibold text-sm shadow-card transition-all transform hover:-translate-y-0.5">
+                            <span>Выбрать набор</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </a>
+
+                        <a href="https://max.ru/join/pV0X9xowz4n7GWnn9qM5GAR1dKyRQH72LrSP0ItZTxo" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-[#5B47FB] hover:bg-[#4936E3] text-white font-semibold text-sm shadow-soft transition-all">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2C6.48 2 2 6.03 2 11c0 2.74 1.37 5.19 3.53 6.84-.16 1.38-.68 2.75-1.39 3.79-.2.29.05.68.4.61 1.77-.35 3.63-1.08 4.88-1.88.83.21 1.7.32 2.58.32 5.52 0 10-4.03 10-9s-4.48-9-10-9zm0 13.5c-2.49 0-4.5-2.01-4.5-4.5S9.51 6.5 12 6.5s4.5 2.01 4.5 4.5-2.01 4.5-4.5 4.5z"/>
+                            </svg>
+                            <span>Канал MAX (без VPN)</span>
+                        </a>
+
+                        <a href="https://t.me/+wyxXWGnmsrk0NGIy" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white hover:bg-blush/40 text-choco border border-berry/25 font-medium text-sm shadow-soft transition-all">
+                            <svg class="w-5 h-5 text-[#229ED9]" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                            </svg>
+                            <span>Канал Telegram</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Правая карточка-витрина -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md">
+                        <div class="relative rounded-[28px] overflow-hidden bg-gradient-to-br from-blush via-[#F6DCE1] to-creamDark p-6 sm:p-8 shadow-card border border-white">
+                            <div class="aspect-[4/4] rounded-[20px] overflow-hidden bg-white/70 flex items-center justify-center relative">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=900&q=80" 
+                                    alt="Нежный натуральный зефир и капкейки ручной работы" 
+                                    class="w-full h-full object-cover"
+                                    onerror="this.src='https://placehold.co/800x800/F9E6E9/B55464?text=Домашние+десерты+на+заказ'"
+                                >
+                                <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md rounded-2xl p-3.5 shadow-soft flex items-center justify-between">
+                                    <div>
+                                        <p class="text-xs text-chocoLight">Свежая партия под вашу дату</p>
+                                        <p class="font-serif-title text-lg font-bold text-choco">Зефир от 500 ₽ • Капкейки 170 ₽/шт.</p>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-full bg-sage text-sageText text-xs font-semibold shrink-0">Коробка + лента</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 карточки-преимущества под заголовком -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-12 lg:mt-16">
+                <div class="bg-white rounded-[20px] p-5 shadow-soft border border-berry/10 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-2xl bg-blush/70 text-berryDark flex items-center justify-center shrink-0 text-xl">🍓</div>
+                    <div>
+                        <h3 class="font-semibold text-sm text-choco mb-1">Натуральные ингредиенты</h3>
+                        <p class="text-xs text-chocoLight leading-relaxed">Фруктово-ягодное пюре, природный агар-агар, 33% сливки и нежный творожный сыр.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-[20px] p-5 shadow-soft border border-berry/10 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-2xl bg-blush/70 text-berryDark flex items-center justify-center shrink-0 text-xl">🎁</div>
+                    <div>
+                        <h3 class="font-semibold text-sm text-choco mb-1">Упаковка включена в цену</h3>
+                        <p class="text-xs text-chocoLight leading-relaxed">Каждый набор бережно упакован в красивую подарочную коробку с атласной лентой.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-[20px] p-5 shadow-soft border border-berry/10 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-2xl bg-sage text-sageText flex items-center justify-center shrink-0 text-xl">🗓️</div>
+                    <div>
+                        <h3 class="font-semibold text-sm text-choco mb-1">Заказ за 3–4 дня</h3>
+                        <p class="text-xs text-chocoLight leading-relaxed">Готовим индивидуально к вашей дате, чтобы десерты были максимально свежими.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-[20px] p-5 shadow-soft border border-berry/10 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-2xl bg-blush/70 text-berryDark flex items-center justify-center shrink-0 text-xl">🚗</div>
+                    <div>
+                        <h3 class="font-semibold text-sm text-choco mb-1">Бесплатная доставка от 4 000 ₽</h3>
+                        <p class="text-xs text-chocoLight leading-relaxed">Самовывоз из Хомутово или бережная доставка по тарифу такси. Выдаём чек.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. АКТУАЛЬНЫЙ КАТАЛОГ ТОВАРОВ (ЗЕФИР И КАПКЕЙКИ)
+         ===================================================================== -->
+    <section id="catalog" class="py-16 lg:py-24 bg-creamDark/45 border-y border-berry/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Заголовок каталога -->
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs uppercase tracking-[0.2em] text-berryDark font-semibold">Актуальный ассортимент</span>
+                <h2 class="font-serif-title text-3xl sm:text-5xl font-bold text-choco mt-2 mb-4">Домашние десерты на заказ</h2>
+                <p class="text-sm sm:text-base text-chocoLight">
+                    Выберите набор нежного натурального зефира или капкейков с начинкой. Добавьте позиции в корзину — мы сформируем готовый заказ для отправки в MAX или Telegram.
+                </p>
+            </div>
+
+            <!-- Вкладки-фильтры по категориям -->
+            <div class="flex items-center justify-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-8" id="category-filters">
+                <button data-category="all" class="filter-btn active px-6 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all bg-berryDark text-white shadow-sm">
+                    Все десерты (7)
+                </button>
+                <button data-category="zefir" class="filter-btn px-6 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all bg-white text-choco hover:bg-blush/60 border border-berry/15">
+                    ☁️ Натуральный зефир
+                </button>
+                <button data-category="cupcakes" class="filter-btn px-6 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all bg-white text-choco hover:bg-blush/60 border border-berry/15">
+                    🧁 Капкейки с начинкой
+                </button>
+            </div>
+
+            <!-- Сетка товаров -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Карточки рендерятся через JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. БЛОК «О НАШИХ ДЕСЕРТАХ И СОСТАВЕ»
+         ===================================================================== -->
+    <section id="ingredients" class="py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-[28px] p-8 sm:p-12 shadow-soft border border-berry/15">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7">
+                        <span class="text-xs uppercase tracking-[0.2em] text-berryDark font-semibold">Вкус и рецептура</span>
+                        <h2 class="font-serif-title text-3xl sm:text-4xl font-bold text-choco mt-2 mb-5">
+                            Готовлю с душой из свежих и натуральных продуктов
+                        </h2>
+                        <p class="text-sm sm:text-base text-chocoLight leading-relaxed mb-6">
+                            Никаких искусственных заменителей и готовых смесей — только проверенные домашние рецепты, насыщенный ягодный вкус и бережная ручная работа.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-5 rounded-2xl bg-cream border border-berry/10">
+                                <h4 class="font-semibold text-sm text-choco mb-2">☁️ Нежный натуральный зефир</h4>
+                                <p class="text-xs text-chocoLight leading-relaxed">
+                                    Воздушный, в меру сладкий зефир на натуральном фруктово-ягодном пюре и природном агар-агаре. Тает во рту и оставляет приятное ягодное послевкусие.
+                                </p>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-cream border border-berry/10">
+                                <h4 class="font-semibold text-sm text-choco mb-2">🍫 Шоколадные капкейки с ганашем</h4>
+                                <p class="text-xs text-chocoLight leading-relaxed">
+                                    Влажный шоколадный бисквит, тягучий шоколадный ганаш на 33% сливках внутри и воздушная шапочка из белоснежного белково-заварного крема.
+                                </p>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-cream border border-berry/10">
+                                <h4 class="font-semibold text-sm text-choco mb-2">🍦 Ванильные капкейки с крем-чизом</h4>
+                                <p class="text-xs text-chocoLight leading-relaxed">
+                                    Нежный ароматный ванильный бисквит, сливочная начинка из творожного сыра со сливками внутри и воздушная шапочка из белково-заварного крема.
+                                </p>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-sage/60 border border-sageText/15">
+                                <h4 class="font-semibold text-sm text-sageText mb-2">🎁 Подарочная упаковка включена</h4>
+                                <p class="text-xs text-chocoLight leading-relaxed">
+                                    Каждый набор зефира или капкейков бережно упакован в эстетичную подарочную коробку с лентой — ничего доплачивать не нужно.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Карточка правил хранения -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-gradient-to-br from-blush/70 to-creamDark rounded-[24px] p-7 sm:p-8 border border-berry/20">
+                            <div class="w-12 h-12 rounded-2xl bg-white text-berryDark flex items-center justify-center text-2xl shadow-sm mb-5">
+                                🕰️
+                            </div>
+                            <h3 class="font-serif-title text-2xl sm:text-3xl font-bold text-choco mb-4">
+                                Рекомендации по хранению
+                            </h3>
+                            <ul class="space-y-3.5 text-sm text-chocoLight">
+                                <li class="flex items-start gap-3">
+                                    <span class="w-5 h-5 rounded-full bg-berryDark text-white text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                                    <span><strong class="text-choco">Капкейки:</strong> хранить в холодильнике при температуре от +4 до +6 °C в течение <strong class="text-choco">72 часов</strong> с момента изготовления.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-5 h-5 rounded-full bg-berryDark text-white text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                                    <span><strong class="text-choco">Натуральный зефир:</strong> хранить в герметично закрытой коробке или контейнере при комнатной температуре (до +20 °C) до <strong class="text-choco">7–10 дней</strong>.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-5 h-5 rounded-full bg-berryDark text-white text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                                    <span>На каждом наборе указана точная дата приготовления и полный натуральный состав.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. БЛОК «УСЛОВИЯ ЗАКАЗА И ДОСТАВКА»
+         ===================================================================== -->
+    <section id="how-to-order" class="py-16 lg:py-24 bg-creamDark/45 border-t border-berry/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs uppercase tracking-[0.2em] text-berryDark font-semibold">Важная информация</span>
+                <h2 class="font-serif-title text-3xl sm:text-5xl font-bold text-choco mt-2 mb-4">Условия заказа</h2>
+                <p class="text-sm sm:text-base text-chocoLight">
+                    Для заказа выберите нужный набор в каталоге и отправьте заявку в MAX или Telegram — укажите желаемую дату, десерт и размер набора.
+                </p>
+            </div>
+
+            <!-- 4 карточки условий заказа из актуального прайса -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="bg-white rounded-[20px] p-6 shadow-soft border border-berry/10">
+                    <div class="w-11 h-11 rounded-2xl bg-blush/80 text-berryDark flex items-center justify-center text-xl mb-4">⏳</div>
+                    <h3 class="font-semibold text-base text-choco mb-2">Сроки: за 3–4 дня</h3>
+                    <p class="text-xs sm:text-sm text-chocoLight leading-relaxed">
+                        Принимаю заказы минимум за <strong class="text-choco">3–4 дня</strong> до нужной даты, чтобы успеть подготовить свежие ингредиенты и созревание зефира.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-[20px] p-6 shadow-soft border border-berry/10">
+                    <div class="w-11 h-11 rounded-2xl bg-blush/80 text-berryDark flex items-center justify-center text-xl mb-4">💳</div>
+                    <h3 class="font-semibold text-base text-choco mb-2">Предоплата 50%</h3>
+                    <p class="text-xs sm:text-sm text-chocoLight leading-relaxed">
+                        Предоплата <strong class="text-choco">50%</strong> вносится для бронирования выбранной даты и закупки свежих продуктов под ваш заказ.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-[20px] p-6 shadow-soft border border-berry/10">
+                    <div class="w-11 h-11 rounded-2xl bg-sage text-sageText flex items-center justify-center text-xl mb-4">🧾</div>
+                    <h3 class="font-semibold text-base text-choco mb-2">Официально и с чеком</h3>
+                    <p class="text-xs sm:text-sm text-chocoLight leading-relaxed">
+                        Работаю официально (самозанятость) — по вашему запросу сформирую и выдам <strong class="text-choco">электронный чек</strong>.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-[20px] p-6 shadow-soft border border-berry/10">
+                    <div class="w-11 h-11 rounded-2xl bg-blush/80 text-berryDark flex items-center justify-center text-xl mb-4">🚚</div>
+                    <h3 class="font-semibold text-base text-choco mb-2">Хомутово и доставка</h3>
+                    <p class="text-xs sm:text-sm text-chocoLight leading-relaxed">
+                        Самовывоз из <strong class="text-choco">Хомутово</strong> или доставка по тарифу такси. При заказе <strong class="text-choco">от 4 000 ₽ — доставка бесплатная</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Детальные карточки самовывоза и доставки -->
+            <div id="delivery" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-[24px] p-7 sm:p-8 shadow-soft border border-berry/15 flex items-start gap-5">
+                    <div class="w-12 h-12 rounded-2xl bg-blush text-berryDark flex items-center justify-center text-2xl shrink-0">🏠</div>
+                    <div>
+                        <h3 class="font-serif-title text-2xl font-bold text-choco mb-2">Самовывоз из Хомутово</h3>
+                        <p class="text-sm text-chocoLight leading-relaxed">
+                            Забрать готовый заказ можно лично в с. Хомутово в заранее согласованное время. Наборы передаются в надёжных подарочных коробках с лентой, удобных для перевозки.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-[24px] p-7 sm:p-8 shadow-soft border border-berry/15 flex items-start gap-5">
+                    <div class="w-12 h-12 rounded-2xl bg-sage text-sageText flex items-center justify-center text-2xl shrink-0">🚕</div>
+                    <div>
+                        <h3 class="font-serif-title text-2xl font-bold text-choco mb-2">Доставка по тарифу такси</h3>
+                        <p class="text-sm text-chocoLight leading-relaxed">
+                            Отправляем заказы аккуратной доставкой по тарифу такси. При сумме заказа <strong class="text-choco">от 4 000 рублей доставка бесплатная</strong>!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. ПОДВАЛ САЙТА (FOOTER)
+         ===================================================================== -->
+    <footer class="bg-choco text-cream/90 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-8 pb-10 border-b border-white/10">
+                <div class="text-center lg:text-left">
+                    <span class="font-serif-title text-3xl font-bold text-white block">ЗефирОлька • Ольга Акулова</span>
+                    <span class="text-xs uppercase tracking-[0.2em] text-berry mt-1 block">Домашние десерты на заказ • с. Хомутово</span>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3.5">
+                    <a href="tel:+79836937256" class="text-sm font-semibold text-white hover:text-berry transition-colors px-3 py-2">
+                        📞 +7 (983) 693-72-56
+                    </a>
+                    <a href="https://max.ru/join/pV0X9xowz4n7GWnn9qM5GAR1dKyRQH72LrSP0ItZTxo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#5B47FB] hover:bg-[#4936E3] text-white text-sm font-semibold transition-all shadow-lg">
+                        <span>Канал MAX</span>
+                    </a>
+                    <a href="https://t.me/+wyxXWGnmsrk0NGIy" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#229ED9] hover:bg-[#1b89bd] text-white text-sm font-semibold transition-all shadow-lg">
+                        <span>Канал Telegram</span>
+                    </a>
+                    <a href="https://max.ru/u/f9LHodD0cOIQ2S-w9juyTiRxoCZFP81nqtmSg7y_PrvN6nnLOvpHSqiHg0k" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#4936E3] hover:bg-[#3A28CC] text-white text-sm font-semibold transition-all shadow-lg">
+                        <span>Личка MAX</span>
+                    </a>
+                    <a href="https://t.me/OlgaAkulova_369" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-berryDark hover:bg-berry text-white text-sm font-semibold transition-all shadow-lg">
+                        <span>Личка @OlgaAkulova_369</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-cream/60 gap-4">
+                <p>© <span id="current-year"></span> ЗефирОлька — Ольга Акулова. Самозанятость, электронный чек по запросу.</p>
+                <div class="flex gap-6">
+                    <a href="#catalog" class="hover:text-white transition-colors">Каталог</a>
+                    <a href="#ingredients" class="hover:text-white transition-colors">О десертах</a>
+                    <a href="#how-to-order" class="hover:text-white transition-colors">Условия заказа</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         ПЛАВАЮЩАЯ КНОПКА КОРЗИНЫ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ
+         ===================================================================== -->
+    <button id="floating-cart-btn" onclick="openCart()" class="fixed bottom-5 right-5 z-30 md:hidden flex items-center gap-3 bg-berryDark text-white px-5 py-3.5 rounded-full shadow-xl border-2 border-white transition-transform active:scale-95">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+        </svg>
+        <span class="text-sm font-semibold" id="floating-cart-total">Корзина • 0 ₽</span>
+        <span id="floating-cart-badge" class="bg-white text-berryDark text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center">0</span>
+    </button>
+
+    <!-- =====================================================================
+         МОДАЛЬНОЕ ОКНО «ПОДРОБНЕЕ О ТОВАРЕ»
+         ===================================================================== -->
+    <div id="product-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-choco/50 backdrop-blur-sm">
+        <div class="bg-white rounded-[24px] max-w-xl w-full overflow-hidden shadow-2xl border border-berry/15 animate-card relative max-h-[90vh] flex flex-col">
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-blush text-choco flex items-center justify-center shadow-sm transition-colors">
+                ✕
+            </button>
+            <div id="modal-body" class="overflow-y-auto">
+                <!-- Контент подставляется через JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         ВЫДВИЖНАЯ БОКОВАЯ КОРЗИНА (DRAWER)
+         ===================================================================== -->
+    <div id="cart-drawer-backdrop" onclick="closeCart()" class="fixed inset-0 z-50 hidden bg-choco/45 backdrop-blur-xs transition-opacity"></div>
+    
+    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cream shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+        <!-- Шапка корзины -->
+        <div class="px-6 py-5 bg-white border-b border-berry/15 flex items-center justify-between">
+            <div>
+                <h2 class="font-serif-title text-2xl font-bold text-choco">Ваш заказ</h2>
+                <p class="text-xs text-chocoLight">Заказ принимается минимум за 3–4 дня до даты</p>
+            </div>
+            <button onclick="closeCart()" class="w-9 h-9 rounded-full bg-cream hover:bg-blush text-choco flex items-center justify-center transition-colors">
+                ✕
+            </button>
+        </div>
+
+        <!-- Тело корзины: список товаров + форма -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-6">
+            <div id="cart-items-container" class="space-y-3">
+                <!-- Рендерится через JS -->
+            </div>
+
+            <!-- Форма оформления -->
+            <div id="cart-checkout-form" class="hidden space-y-4 pt-4 border-t border-berry/15">
+                <h3 class="font-semibold text-sm text-choco">Детали для мастера</h3>
+
+                <div>
+                    <label class="block text-xs font-medium text-chocoLight mb-1">Ваше имя *</label>
+                    <input type="text" id="order-name" placeholder="Например, Анна" class="w-full px-4 py-2.5 rounded-xl bg-white border border-berry/20 text-sm text-choco focus:outline-none focus:border-berryDark">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-chocoLight mb-1">Желаемая дата получения (минимум за 3–4 дня)</label>
+                    <input type="date" id="order-date" class="w-full px-4 py-2.5 rounded-xl bg-white border border-berry/20 text-sm text-choco focus:outline-none focus:border-berryDark">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-chocoLight mb-1.5">Способ получения</label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" id="delivery-pickup-btn" onclick="setDeliveryMethod('Самовывоз из Хомутово')" class="py-2.5 px-3 rounded-xl text-xs font-semibold border border-berryDark bg-berryDark text-white transition-all">
+                            🏠 Хомутово
+                        </button>
+                        <button type="button" id="delivery-courier-btn" onclick="setDeliveryMethod('Доставка по тарифу такси')" class="py-2.5 px-3 rounded-xl text-xs font-semibold border border-berry/20 bg-white text-choco hover:bg-blush/40 transition-all">
+                            🚕 Доставка
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2.5 bg-white px-3.5 py-2.5 rounded-xl border border-berry/15">
+                    <input type="checkbox" id="order-receipt" class="w-4 h-4 accent-berryDark rounded">
+                    <label for="order-receipt" class="text-xs text-choco cursor-pointer">Нужен электронный чек (самозанятость)</label>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-chocoLight mb-1">Пожелания к заказу</label>
+                    <textarea id="order-comment" rows="2" placeholder="Например: уточнить вкус зефира или пожелания по времени" class="w-full px-4 py-2.5 rounded-xl bg-white border border-berry/20 text-sm text-choco focus:outline-none focus:border-berryDark resize-none"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Подвал корзины с итогом и кнопками отправки в MAX и Telegram -->
+        <div id="cart-footer" class="hidden p-6 bg-white border-t border-berry/15 space-y-3">
+            <!-- Индикатор бесплатной доставки от 4000 руб. -->
+            <div id="free-delivery-banner" class="text-xs px-3.5 py-2 rounded-xl bg-cream text-chocoLight border border-berry/10">
+                <!-- Заполняется динамически -->
+            </div>
+
+            <div class="flex items-center justify-between text-sm">
+                <span class="text-chocoLight">Сумма заказа:</span>
+                <span id="cart-total-price" class="font-serif-title text-2xl font-bold text-choco">0 ₽</span>
+            </div>
+            <p class="text-[11px] text-chocoLight leading-tight">
+                Предоплата 50% (<span id="cart-prepayment-price">0 ₽</span>) вносится для бронирования даты и закупки свежих продуктов.
+            </p>
+
+            <!-- Кнопка отправки в MAX (работает без VPN — копирует заказ и открывает чат MAX) -->
+            <button onclick="sendOrderToMax()" class="w-full py-3.5 px-5 rounded-full bg-[#5B47FB] hover:bg-[#4936E3] text-white font-semibold text-sm shadow-md flex items-center justify-center gap-2 transition-all active:scale-98">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.03 2 11c0 2.74 1.37 5.19 3.53 6.84-.16 1.38-.68 2.75-1.39 3.79-.2.29.05.68.4.61 1.77-.35 3.63-1.08 4.88-1.88.83.21 1.7.32 2.58.32 5.52 0 10-4.03 10-9s-4.48-9-10-9zm0 13.5c-2.49 0-4.5-2.01-4.5-4.5S9.51 6.5 12 6.5s4.5 2.01 4.5 4.5-2.01 4.5-4.5 4.5z"/>
+                </svg>
+                <span>Написать в MAX в личку (без VPN)</span>
+            </button>
+
+            <!-- Кнопка отправки в Telegram -->
+            <button onclick="sendOrderToTelegram()" class="w-full py-3 px-5 rounded-full bg-[#229ED9] hover:bg-[#1d8cc2] text-white font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition-all active:scale-98">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
+                <span>Отправить в Telegram</span>
+            </button>
+
+            <button onclick="copyOrderText()" class="w-full py-2.5 px-4 rounded-full bg-cream hover:bg-blush/60 text-choco text-xs font-medium border border-berry/20 transition-colors">
+                📋 Скопировать текст заказа
+            </button>
+        </div>
+    </aside>
+
+    <!-- Уведомление (Toast) -->
+    <div id="toast-message" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-choco text-white text-xs sm:text-sm px-5 py-3 rounded-full shadow-xl border border-white/15 transition-all text-center max-w-[90vw]">
+        Добавлено в корзину!
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT: АКТУАЛЬНЫЙ ПРАЙС-ЛИСТ + ЛОГИКА КАТАЛОГА И КОРЗИНЫ
+         ===================================================================== -->
+    <script>
+        /**
+         * =========================================================================
+         * КОНТАКТЫ И КАТАЛОГ ТОВАРОВ ЗЕФИРОЛЬКА
+         * =========================================================================
+         */
+        const TELEGRAM_USERNAME = 'OlgaAkulova_369';
+        const TELEGRAM_CHANNEL_URL = 'https://t.me/+wyxXWGnmsrk0NGIy';
+        const MAX_DM_URL = 'https://max.ru/u/f9LHodD0cOIQ2S-w9juyTiRxoCZFP81nqtmSg7y_PrvN6nnLOvpHSqiHg0k';
+        const MAX_CHANNEL_URL = 'https://max.ru/join/pV0X9xowz4n7GWnn9qM5GAR1dKyRQH72LrSP0ItZTxo';
+        const FREE_DELIVERY_THRESHOLD = 4000;
+
+        const PRODUCTS = [
+            // --- КАТЕГОРИЯ: НЕЖНЫЙ НАТУРАЛЬНЫЙ ЗЕФИР ---
+            {
+                id: 'zefir-6',
+                category: 'zefir',
+                badge: '6 двойных',
+                title: 'Набор 6 двойных зефирок',
+                shortDesc: 'Воздушный, в меру сладкий зефир на натуральном фруктово-ягодном пюре и агар-агаре. Подарочная коробка с лентой включена в стоимость.',
+                fullDesc: 'Нежный домашний зефир ручной работы из свежих натуральных ингредиентов. Идеальный сладкий комплимент к чаю или небольшой подарок, бережно упакованный в подарочную коробку с лентой.',
+                ingredients: 'Натуральное фруктово-ягодное пюре, сахар, пастеризованный яичный белок, природный агар-агар.',
+                packaging: 'Подарочная коробка с лентой (уже включена в стоимость)',
+                image: 'https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=700&q=80',
+                price: 500
+            },
+            {
+                id: 'zefir-10',
+                category: 'zefir',
+                badge: 'Хит • 10 двойных',
+                title: 'Набор 10 двойных зефирок',
+                shortDesc: 'Оптимальный подарочный набор воздушного зефира на натуральном фруктово-ягодном пюре и агар-агаре в коробке с лентой.',
+                fullDesc: 'Воздушный, в меру сладкий зефир ручной работы, приготовленный с душой из натурального пюре и природного агар-агара. Упакован в красивую подарочную коробку с лентой.',
+                ingredients: 'Натуральное фруктово-ягодное пюре, сахар, пастеризованный яичный белок, природный агар-агар.',
+                packaging: 'Подарочная коробка с лентой (уже включена в стоимость)',
+                image: 'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=700&q=80',
+                price: 750
+            },
+            {
+                id: 'zefir-15',
+                category: 'zefir',
+                badge: '15 двойных',
+                title: 'Набор 15 двойных зефирок',
+                shortDesc: 'Щедрый подарочный набор нежного натурального зефира на фруктово-ягодном пюре и агар-агаре. Упаковка с лентой включена.',
+                fullDesc: 'Праздничная коробка из 15 двойных воздушных зефирок со сбалансированной сладостью и ярким вкусом натуральных ягод и фруктов.',
+                ingredients: 'Натуральное фруктово-ягодное пюре, сахар, пастеризованный яичный белок, природный агар-агар.',
+                packaging: 'Подарочная коробка с лентой (уже включена в стоимость)',
+                image: 'https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&w=700&q=80',
+                price: 1050
+            },
+            {
+                id: 'zefir-20',
+                category: 'zefir',
+                badge: 'Большой • 20 шт.',
+                title: 'Большой набор 20 двойных зефирок',
+                shortDesc: 'Максимальный семейный или праздничный набор из 20 двойных зефирок ручной работы в подарочной коробке с лентой.',
+                fullDesc: 'Большой и эффектный набор воздушного домашнего зефира на натуральном фруктово-ягодном пюре и агар-агаре — хватит для всей семьи, гостей или поздравления коллектива.',
+                ingredients: 'Натуральное фруктово-ягодное пюре, сахар, пастеризованный яичный белок, природный агар-агар.',
+                packaging: 'Большая подарочная коробка с лентой (уже включена в стоимость)',
+                image: 'https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=700&q=80',
+                price: 1350
+            },
+
+            // --- КАТЕГОРИЯ: КАПКЕЙКИ С НАЧИНКОЙ И НЕЖНЫМ КРЕМОМ (170 руб./шт.) ---
+            {
+                id: 'cupcakes-4',
+                category: 'cupcakes',
+                badge: '170 ₽/шт. • 4 шт.',
+                title: 'Капкейки — Набор 4 шт.',
+                shortDesc: 'Нежные капкейки с начинкой и шапочкой из белоснежного белково-заварного крема. Можно выбрать один вкус или ассорти 50/50.',
+                fullDesc: '• Шоколадные с ганашем: влажный шоколадный бисквит, тягучий шоколадный ганаш на 33% сливках внутри и воздушная шапочка из белоснежного белково-заварного крема.\n• Ванильные с крем-чизом: нежный ароматный ванильный бисквит, сливочная начинка из творожного сыра со сливками внутри и воздушная шапочка из белоснежного белково-заварного крема.',
+                ingredients: 'Бисквит (мука, яйца, сахар, молоко, сливки 33%, творожный сыр/какао), белково-заварной крем.',
+                packaging: 'Подарочная коробка с лентой (уже включена в стоимость)',
+                image: 'images/cupcakes-4.jpg',
+                variants: [
+                    { label: 'Ассорти 50/50', price: 680 },
+                    { label: 'Шоколадные с ганашем', price: 680 },
+                    { label: 'Ванильные с крем-чизом', price: 680 }
+                ]
+            },
+            {
+                id: 'cupcakes-6',
+                category: 'cupcakes',
+                badge: 'Хит • 6 шт.',
+                title: 'Капкейки — Набор 6 шт.',
+                shortDesc: 'Набор из 6 капкейков с тягучим шоколадным ганашем или сливочным крем-чизом внутри и белково-заварным кремом.',
+                fullDesc: '• Шоколадные с ганашем: влажный шоколадный бисквит, тягучий шоколадный ганаш на 33% сливках внутри и воздушная шапочка из белоснежного белково-заварного крема.\n• Ванильные с крем-чизом: нежный ароматный ванильный бисквит, сливочная начинка из творожного сыра со сливками внутри и воздушная шапочка из белоснежного белково-заварного крема.',
+                ingredients: 'Бисквит (мука, яйца, сахар, молоко, сливки 33%, творожный сыр/какао), белково-заварной крем.',
+                packaging: 'Подарочная коробка с лентой (уже включена в стоимость)',
+                image: 'images/cupcakes-6.jpg',
+                variants: [
+                    { label: 'Ассорти 50/50', price: 1020 },
+                    { label: 'Шоколадные с ганашем', price: 1020 },
+                    { label: 'Ванильные с крем-чизом', price: 1020 }
+                ]
+            },
+            {
+                id: 'cupcakes-9',
+                category: 'cupcakes',
+                badge: 'Большой • 9 шт.',
+                title: 'Капкейки — Набор 9 шт.',
+                shortDesc: 'Большой подарочный набор из 9 капкейков (170 ₽/шт.) с начинкой внутри и воздушной кремовой шапочкой. Коробка с лентой включена.',
+                fullDesc: '• Шоколадные с ганашем: влажный шоколадный бисквит, тягучий шоколадный ганаш на 33% сливках внутри и воздушная шапочка из белоснежного белково-заварного крема.\n• Ванильные с крем-чизом: нежный ароматный ванильный бисквит, сливочная начинка из творожного сыра со сливками внутри и воздушная шапочка из белоснежного белково-заварного крема.',
+                ingredients: 'Бисквит (мука, яйца, сахар, молоко, сливки 33%, творожный сыр/какао), белково-заварной крем.',
+                packaging: 'Большая подарочная коробка с лентой (уже включена в стоимость)',
+                image: 'https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=700&q=80',
+                variants: [
+                    { label: 'Ассорти 50/50', price: 1530 },
+                    { label: 'Шоколадные с ганашем', price: 1530 },
+                    { label: 'Ванильные с крем-чизом', price: 1530 }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+        // =========================================================================
+        let currentCategory = 'all';
+        const selectedVariants = {};
+        let cart = [];
+        let deliveryMethod = 'Самовывоз из Хомутово';
+
+        PRODUCTS.forEach(p => {
+            if (p.variants && p.variants.length > 0) {
+                selectedVariants[p.id] = 0;
+            }
+        });
+
+        function formatPrice(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+        }
+
+        // =========================================================================
+        // РЕНДЕР КАТАЛОГА ТОВАРОВ
+        // =========================================================================
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const filtered = currentCategory === 'all'
+                ? PRODUCTS
+                : PRODUCTS.filter(p => p.category === currentCategory);
+
+            filtered.forEach(product => {
+                const hasVariants = product.variants && product.variants.length > 0;
+                const variantIndex = hasVariants ? (selectedVariants[product.id] || 0) : null;
+                const currentVariant = hasVariants ? product.variants[variantIndex] : null;
+                const currentPrice = hasVariants ? currentVariant.price : product.price;
+                const cartKey = hasVariants ? `${product.id}__${variantIndex}` : product.id;
+
+                const cartItem = cart.find(item => item.key === cartKey);
+
+                let variantsHtml = '';
+                if (hasVariants) {
+                    variantsHtml = `
+                        <div class="flex flex-wrap gap-1.5 mb-3">
+                            ${product.variants.map((v, idx) => `
+                                <button 
+                                    type="button"
+                                    onclick="selectProductVariant('${product.id}', ${idx})"
+                                    class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${idx === variantIndex 
+                                        ? 'bg-blush text-berryDark border border-berryDark/40 font-semibold' 
+                                        : 'bg-cream text-chocoLight border border-transparent hover:border-berry/20'}"
+                                >
+                                    ${v.label}
+                                </button>
+                            `).join('')}
+                        </div>
+                    `;
+                }
+
+                let actionBtnHtml = '';
+                if (cartItem) {
+                    actionBtnHtml = `
+                        <div class="flex items-center justify-between bg-blush/80 border border-berry/30 rounded-full px-2 py-1">
+                            <button onclick="updateCartQty('${cartKey}', -1)" class="w-8 h-8 rounded-full bg-white text-berryDark font-bold hover:bg-berryDark hover:text-white transition-colors flex items-center justify-center">−</button>
+                            <span class="text-sm font-bold text-choco px-2">${cartItem.qty} шт.</span>
+                            <button onclick="updateCartQty('${cartKey}', 1)" class="w-8 h-8 rounded-full bg-berryDark text-white font-bold hover:bg-berry transition-colors flex items-center justify-center">+</button>
+                        </div>
+                    `;
+                } else {
+                    actionBtnHtml = `
+                        <button onclick="addToCart('${product.id}')" class="w-full py-2.5 px-4 rounded-full bg-berryDark hover:bg-berry text-white text-xs sm:text-sm font-semibold shadow-sm transition-all active:scale-95 flex items-center justify-center gap-1.5">
+                            <span>В корзину</span>
+                        </button>
+                    `;
+                }
+
+                const card = document.createElement('article');
+                card.className = 'bg-white rounded-[20px] overflow-hidden shadow-soft hover:shadow-card border border-berry/10 flex flex-col transition-all duration-300 animate-card';
+                card.innerHTML = `
+                    <div class="relative aspect-[4/3] bg-creamDark overflow-hidden group cursor-pointer" onclick="openProductModal('${product.id}')">
+                        <img 
+                            src="${product.image}" 
+                            alt="${product.title}" 
+                            loading="lazy"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            onerror="this.src='https://placehold.co/600x450/F9E6E9/B55464?text=ЗефирОлька'"
+                        >
+                        ${product.badge ? `
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-semibold shadow-xs bg-white/95 text-berryDark">
+                                ${product.badge}
+                            </span>
+                        ` : ''}
+                    </div>
+
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 onclick="openProductModal('${product.id}')" class="font-serif-title text-xl font-bold text-choco leading-snug mb-2 cursor-pointer hover:text-berryDark transition-colors">
+                                ${product.title}
+                            </h3>
+                            <p class="text-xs text-chocoLight leading-relaxed mb-3">
+                                ${product.shortDesc}
+                            </p>
+                            ${variantsHtml}
+                        </div>
+
+                        <div class="pt-3 border-t border-berry/10 mt-2">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="font-serif-title text-2xl font-bold text-choco">${formatPrice(currentPrice)}</span>
+                                <button onclick="openProductModal('${product.id}')" class="text-xs font-medium text-berryDark hover:underline">
+                                    Состав и описание
+                                </button>
+                            </div>
+                            ${actionBtnHtml}
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function selectProductVariant(productId, variantIdx) {
+            selectedVariants[productId] = variantIdx;
+            renderProducts();
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-berryDark', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-white', 'text-choco', 'border', 'border-berry/15');
+                });
+                btn.classList.remove('bg-white', 'text-choco', 'border', 'border-berry/15');
+                btn.classList.add('bg-berryDark', 'text-white', 'shadow-sm');
+
+                currentCategory = btn.dataset.category;
+                renderProducts();
+            });
+        });
+
+        // =========================================================================
+        // МОДАЛЬНОЕ ОКНО «СОСТАВ И ОПИСАНИЕ»
+        // =========================================================================
+        function openProductModal(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const hasVariants = product.variants && product.variants.length > 0;
+            const variantIndex = hasVariants ? (selectedVariants[product.id] || 0) : null;
+            const currentVariant = hasVariants ? product.variants[variantIndex] : null;
+            const currentPrice = hasVariants ? currentVariant.price : product.price;
+
+            const formattedFullDesc = product.fullDesc.split('\n').join('<br>');
+
+            const modalBody = document.getElementById('modal-body');
+            modalBody.innerHTML = `
+                <div class="aspect-[16/10] bg-creamDark overflow-hidden">
+                    <img 
+                        src="${product.image}" 
+                        alt="${product.title}" 
+                        class="w-full h-full object-cover"
+                        onerror="this.src='https://placehold.co/800x500/F9E6E9/B55464?text=ЗефирОлька'"
+                    >
+                </div>
+                <div class="p-6 sm:p-8">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        ${product.badge ? `<span class="px-3 py-1 rounded-full bg-blush text-berryDark text-xs font-semibold">${product.badge}</span>` : ''}
+                        ${hasVariants ? `<span class="px-3 py-1 rounded-full bg-cream text-chocoLight text-xs font-medium">Вкус: ${currentVariant.label}</span>` : ''}
+                    </div>
+                    <h3 class="font-serif-title text-2xl sm:text-3xl font-bold text-choco mb-3">${product.title}</h3>
+                    <p class="text-sm text-chocoLight leading-relaxed mb-5">${formattedFullDesc}</p>
+
+                    <div class="space-y-2.5 bg-cream rounded-2xl p-4 text-xs sm:text-sm mb-6 border border-berry/10">
+                        <div><strong class="text-choco">🍓 Состав:</strong> <span class="text-chocoLight">${product.ingredients}</span></div>
+                        <div><strong class="text-choco">🎁 Упаковка:</strong> <span class="text-chocoLight">${product.packaging}</span></div>
+                        <div><strong class="text-choco">⏳ Срок заказа:</strong> <span class="text-chocoLight">минимум за 3–4 дня до нужной даты (предоплата 50%)</span></div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-4">
+                        <div>
+                            <span class="block text-xs text-chocoLight">Стоимость набора</span>
+                            <span class="font-serif-title text-3xl font-bold text-choco">${formatPrice(currentPrice)}</span>
+                        </div>
+                        <button onclick="addToCart('${product.id}'); closeProductModal(); openCart();" class="px-7 py-3.5 rounded-full bg-berryDark hover:bg-berry text-white font-semibold text-sm shadow-card transition-all">
+                            Добавить в корзину
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('product-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'product-modal') closeProductModal();
+        });
+
+        // =========================================================================
+        // ЛОГИКА КОРЗИНЫ И ОТПРАВКИ В MAX И TELEGRAM
+        // =========================================================================
+        function addToCart(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const hasVariants = product.variants && product.variants.length > 0;
+            const variantIndex = hasVariants ? (selectedVariants[product.id] || 0) : null;
+            const currentVariant = hasVariants ? product.variants[variantIndex] : null;
+            const price = hasVariants ? currentVariant.price : product.price;
+            const variantLabel = hasVariants ? currentVariant.label : '';
+            const key = hasVariants ? `${product.id}__${variantIndex}` : product.id;
+
+            const existing = cart.find(item => item.key === key);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    key,
+                    productId: product.id,
+                    title: product.title,
+                    variantLabel,
+                    price,
+                    image: product.image,
+                    qty: 1
+                });
+            }
+
+            updateCartUI();
+            renderProducts();
+            showToast('Добавлено в корзину 🌸');
+        }
+
+        function updateCartQty(key, delta) {
+            const index = cart.findIndex(item => item.key === key);
+            if (index === -1) return;
+
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+
+            updateCartUI();
+            renderProducts();
+        }
+
+        function removeFromCart(key) {
+            cart = cart.filter(item => item.key !== key);
+            updateCartUI();
+            renderProducts();
+        }
+
+        function setDeliveryMethod(method) {
+            deliveryMethod = method;
+            const pickupBtn = document.getElementById('delivery-pickup-btn');
+            const courierBtn = document.getElementById('delivery-courier-btn');
+
+            if (method === 'Самовывоз из Хомутово') {
+                pickupBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-semibold border border-berryDark bg-berryDark text-white transition-all';
+                courierBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-semibold border border-berry/20 bg-white text-choco hover:bg-blush/40 transition-all';
+            } else {
+                courierBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-semibold border border-berryDark bg-berryDark text-white transition-all';
+                pickupBtn.className = 'py-2.5 px-3 rounded-xl text-xs font-semibold border border-berry/20 bg-white text-choco hover:bg-blush/40 transition-all';
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+            document.getElementById('header-cart-badge').textContent = totalQty;
+            document.getElementById('header-cart-total').textContent = formatPrice(totalPrice);
+            document.getElementById('floating-cart-badge').textContent = totalQty;
+            document.getElementById('floating-cart-total').textContent = `Корзина • ${formatPrice(totalPrice)}`;
+
+            const container = document.getElementById('cart-items-container');
+            const checkoutForm = document.getElementById('cart-checkout-form');
+            const cartFooter = document.getElementById('cart-footer');
+            const deliveryBanner = document.getElementById('free-delivery-banner');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="w-16 h-16 rounded-full bg-blush/60 text-berryDark flex items-center justify-center text-2xl mx-auto mb-4">🧺</div>
+                        <h3 class="font-serif-title text-2xl font-bold text-choco mb-2">Корзина пока пуста</h3>
+                        <p class="text-xs text-chocoLight max-w-xs mx-auto mb-6">Выберите набор нежного зефира или капкейков из каталога.</p>
+                        <button onclick="closeCart()" class="px-6 py-2.5 rounded-full bg-berryDark text-white text-xs font-semibold">
+                            Перейти в каталог
+                        </button>
+                    </div>
+                `;
+                checkoutForm.classList.add('hidden');
+                cartFooter.classList.add('hidden');
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="bg-white rounded-2xl p-3.5 border border-berry/15 flex items-center gap-3.5 shadow-2xs">
+                        <img 
+                            src="${item.image}" 
+                            alt="${item.title}" 
+                            class="w-16 h-16 rounded-xl object-cover shrink-0 bg-creamDark"
+                            onerror="this.src='https://placehold.co/150x150/F9E6E9/B55464?text=ЗефирОлька'"
+                        >
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-xs font-semibold text-choco leading-snug truncate">${item.title}</h4>
+                            ${item.variantLabel ? `<span class="inline-block text-[11px] text-berryDark font-medium mt-0.5">${item.variantLabel}</span>` : ''}
+                            <div class="text-xs font-bold text-choco mt-1">${formatPrice(item.price * item.qty)}</div>
+                        </div>
+                        <div class="flex flex-col items-end gap-1.5">
+                            <button onclick="removeFromCart('${item.key}')" class="text-[11px] text-chocoLight hover:text-berryDark" title="Удалить">✕</button>
+                            <div class="flex items-center gap-1.5 bg-cream rounded-full px-1.5 py-0.5 border border-berry/15">
+                                <button onclick="updateCartQty('${item.key}', -1)" class="w-6 h-6 rounded-full text-xs font-bold text-choco hover:bg-blush">−</button>
+                                <span class="text-xs font-semibold w-4 text-center">${item.qty}</span>
+                                <button onclick="updateCartQty('${item.key}', 1)" class="w-6 h-6 rounded-full text-xs font-bold text-choco hover:bg-blush">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                checkoutForm.classList.remove('hidden');
+                cartFooter.classList.remove('hidden');
+                document.getElementById('cart-total-price').textContent = formatPrice(totalPrice);
+                document.getElementById('cart-prepayment-price').textContent = formatPrice(Math.round(totalPrice * 0.5));
+
+                if (totalPrice >= FREE_DELIVERY_THRESHOLD) {
+                    deliveryBanner.className = 'text-xs px-3.5 py-2 rounded-xl bg-sage text-sageText font-medium border border-sageText/20';
+                    deliveryBanner.innerHTML = '🎉 Заказ от 4 000 ₽ — <strong>доставка бесплатная!</strong>';
+                } else {
+                    const diff = FREE_DELIVERY_THRESHOLD - totalPrice;
+                    deliveryBanner.className = 'text-xs px-3.5 py-2 rounded-xl bg-cream text-chocoLight border border-berry/10';
+                    deliveryBanner.innerHTML = `🚕 До бесплатной доставки осталось <strong>${formatPrice(diff)}</strong> (иначе по тарифу такси или самовывоз из Хомутово).`;
+                }
+            }
+        }
+
+        function openCart() {
+            document.getElementById('cart-drawer-backdrop').classList.remove('hidden');
+            document.getElementById('cart-drawer').classList.remove('translate-x-full');
+        }
+
+        function closeCart() {
+            document.getElementById('cart-drawer-backdrop').classList.add('hidden');
+            document.getElementById('cart-drawer').classList.add('translate-x-full');
+        }
+
+        function buildOrderMessage() {
+            const name = document.getElementById('order-name').value.trim();
+            const rawDate = document.getElementById('order-date').value;
+            const comment = document.getElementById('order-comment').value.trim();
+            const needReceipt = document.getElementById('order-receipt').checked;
+            const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+            let formattedDate = 'не указана';
+            if (rawDate) {
+                const parts = rawDate.split('-');
+                if (parts.length === 3) {
+                    formattedDate = `${parts[2]}.${parts[1]}.${parts[0]}`;
+                }
+            }
+
+            let deliveryText = deliveryMethod;
+            if (deliveryMethod !== 'Самовывоз из Хомутово' && totalPrice >= FREE_DELIVERY_THRESHOLD) {
+                deliveryText = 'Доставка (бесплатно, заказ от 4 000 ₽)';
+            }
+
+            let lines = [];
+            lines.push('Здравствуйте, Ольга! Хочу оформить заказ в «ЗефирОлька» ✨🧁');
+            lines.push('');
+            lines.push('📋 Состав заказа:');
+
+            cart.forEach((item, idx) => {
+                const variantPart = item.variantLabel ? ` (${item.variantLabel})` : '';
+                lines.push(`${idx + 1}. ${item.title}${variantPart} — ${item.qty} шт. × ${formatPrice(item.price)} = ${formatPrice(item.price * item.qty)}`);
+            });
+
+            lines.push('');
+            lines.push(`💰 Итого: ${formatPrice(totalPrice)} (предоплата 50%: ${formatPrice(Math.round(totalPrice * 0.5))})`);
+            lines.push(`👤 Имя: ${name || 'не указано'}`);
+            lines.push(`📅 Желаемая дата: ${formattedDate}`);
+            lines.push(`🚚 Получение: ${deliveryText}`);
+            if (needReceipt) {
+                lines.push('🧾 Нужен электронный чек (самозанятость)');
+            }
+            if (comment) {
+                lines.push(`💌 Пожелания: ${comment}`);
+            }
+
+            return lines.join('\n');
+        }
+
+        async function copyTextToClipboard(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    return true;
+                } catch (err) {
+                    // Fallback ниже
+                }
+            }
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = text;
+            tempTextarea.setAttribute('readonly', '');
+            tempTextarea.style.position = 'fixed';
+            tempTextarea.style.top = '-9999px';
+            tempTextarea.style.left = '-9999px';
+            document.body.appendChild(tempTextarea);
+            tempTextarea.focus();
+            tempTextarea.select();
+            tempTextarea.setSelectionRange(0, 999999);
+            try {
+                const successful = document.execCommand('copy');
+                return successful;
+            } catch (err) {
+                return false;
+            } finally {
+                document.body.removeChild(tempTextarea);
+            }
+        }
+
+        // Оформление через MAX: сам мессенджер MAX не подставляет текст из параметра ?text= в ссылках на профиль (/u/...),
+        // поэтому мы надёжно копируем текст заказа в буфер обмена и открываем окно с готовым текстом и прямой кнопкой перехода в чат.
+        async function sendOrderToMax() {
+            if (cart.length === 0) return;
+
+            const messageText = buildOrderMessage();
+            await copyTextToClipboard(messageText);
+            closeCart();
+            openMaxOrderModal(messageText);
+        }
+
+        function openMaxOrderModal(messageText) {
+            const modalBody = document.getElementById('modal-body');
+            const escapedText = messageText
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+
+            modalBody.innerHTML = `
+                <div class="p-6 sm:p-8">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F2EFFF] text-[#4C3AE3] text-xs font-semibold mb-3">
+                        <span>✓ Текст заказа скопирован в буфер обмена</span>
+                    </div>
+                    <h3 class="font-serif-title text-2xl sm:text-3xl font-bold text-choco mb-2">Отправка заказа в MAX</h3>
+                    <p class="text-xs sm:text-sm text-chocoLight leading-relaxed mb-4">
+                        Мессенджер MAX не подставляет текст автоматически по ссылке — мы уже скопировали ваш заказ. Нажмите кнопку ниже, чтобы открыть личный чат с Ольгой, и нажмите <strong>«Вставить»</strong> в поле сообщения.
+                    </p>
+
+                    <div class="bg-cream rounded-2xl p-4 border border-berry/15 mb-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[11px] uppercase tracking-wider font-semibold text-chocoLight">Ваш текст заказа:</span>
+                            <button type="button" onclick="recopyMaxText()" class="text-xs font-semibold text-[#4C3AE3] hover:underline">
+                                📋 Скопировать ещё раз
+                            </button>
+                        </div>
+                        <pre id="max-order-preview" class="whitespace-pre-wrap font-sans text-xs text-choco leading-relaxed max-h-48 overflow-y-auto">${escapedText}</pre>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <a href="${MAX_DM_URL}" target="_blank" rel="noopener noreferrer" onclick="closeProductModal(); closeCart();" class="flex-1 py-3.5 px-5 rounded-full bg-[#5B47FB] hover:bg-[#4936E3] text-white font-semibold text-sm shadow-md flex items-center justify-center gap-2 transition-all">
+                            <span>Открыть чат с Ольгой в MAX →</span>
+                        </a>
+                        <button type="button" onclick="closeProductModal()" class="py-3.5 px-5 rounded-full bg-cream hover:bg-blush/60 text-choco text-sm font-medium border border-berry/20 transition-colors">
+                            Закрыть
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        async function recopyMaxText() {
+            const preview = document.getElementById('max-order-preview');
+            if (!preview) return;
+            const ok = await copyTextToClipboard(preview.textContent);
+            showToast(ok ? 'Текст заказа снова скопирован! 📋' : 'Выделите и скопируйте текст вручную');
+        }
+
+        // Отправка заказа в Telegram @OlgaAkulova_369
+        function sendOrderToTelegram() {
+            if (cart.length === 0) return;
+
+            const messageText = buildOrderMessage();
+            const encodedText = encodeURIComponent(messageText);
+            const telegramUrl = `https://t.me/${TELEGRAM_USERNAME}?text=${encodedText}`;
+
+            window.open(telegramUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function copyOrderText() {
+            if (cart.length === 0) return;
+
+            const messageText = buildOrderMessage();
+            if (copyTextToClipboard(messageText)) {
+                showToast('Текст заказа скопирован! Вставьте его в чат MAX или Telegram 📋');
+            } else {
+                showToast('Не удалось скопировать текст');
+            }
+        }
+
+        let toastTimeout;
+        function showToast(text) {
+            const toast = document.getElementById('toast-message');
+            toast.textContent = text;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        function setDefaultMinDate() {
+            const dateInput = document.getElementById('order-date');
+            const minDate = new Date();
+            minDate.setDate(minDate.getDate() + 3);
+            const yyyy = minDate.getFullYear();
+            const mm = String(minDate.getMonth() + 1).padStart(2, '0');
+            const dd = String(minDate.getDate()).padStart(2, '0');
+            dateInput.min = `${yyyy}-${mm}-${dd}`;
+        }
+
+        // Инициализация сразу после загрузки DOM
+        renderProducts();
+        updateCartUI();
+        setDefaultMinDate();
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
