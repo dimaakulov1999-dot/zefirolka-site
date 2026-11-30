@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель • ЗефирОлька</title>
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FDF9F6',
+                        creamDark: '#F5ECE6',
+                        blush: '#F9E6E9',
+                        berry: '#D97B8A',
+                        berryDark: '#B55464',
+                        choco: '#2E2326',
+                        chocoLight: '#635156',
+                        sage: '#E9EFEA',
+                        sageText: '#47634D'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FDF9F6;
+            color: #2E2326;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .font-serif-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased pb-24">
+
+    <!-- ЭКРАН ВХОДА ПО ПАРОЛЮ -->
+    <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white rounded-[28px] max-w-md w-full p-8 shadow-xl border border-berry/20 text-center">
+            <div class="w-16 h-16 rounded-2xl bg-blush text-berryDark flex items-center justify-center text-3xl mx-auto mb-4">
+                🧁
+            </div>
+            <h1 class="font-serif-title text-3xl font-bold text-choco mb-1">ЗефирОлька • Админка</h1>
+            <p class="text-xs text-chocoLight mb-6">Управление ценами, наличием, описаниями и фотографиями витрины</p>
+
+            <form onsubmit="handleLogin(event)" class="space-y-4 text-left">
+                <div>
+                    <label class="block text-xs font-semibold text-chocoLight mb-1.5">Пароль администратора</label>
+                    <input type="password" id="admin-password-input" required placeholder="Введите пароль" class="w-full px-4 py-3 rounded-xl bg-cream border border-berry/25 text-sm text-choco focus:outline-none focus:border-berryDark">
+                </div>
+                <p id="login-error" class="hidden text-xs text-red-600 font-medium"></p>
+                <button type="submit" id="login-btn" class="w-full py-3.5 px-6 rounded-full bg-berryDark hover:bg-berry text-white font-semibold text-sm shadow-md transition-all">
+                    Войти в панель управления
+                </button>
+            </form>
+
+            <a href="/" class="inline-block mt-5 text-xs text-chocoLight hover:text-berryDark transition-colors">
+                ← Вернуться на витрину сайта
+            </a>
+        </div>
+    </div>
+
+    <!-- ОСНОВНОЙ ИНТЕРФЕЙС АДМИНКИ -->
+    <div id="admin-app" class="hidden">
+        <!-- Шапка -->
+        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-berry/15">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-blush text-berryDark flex items-center justify-center text-lg">🧁</span>
+                    <div>
+                        <span class="font-serif-title text-xl font-bold text-choco block leading-none">ЗефирОлька</span>
+                        <span class="text-[10px] uppercase tracking-wider text-berryDark font-semibold">Управление витриной</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <a href="/" target="_blank" class="px-3.5 py-2 rounded-full bg-cream hover:bg-blush/50 text-choco text-xs font-medium border border-berry/20 transition-colors">
+                        Открыть сайт ↗
+                    </a>
+                    <button onclick="logout()" class="px-3.5 py-2 rounded-full bg-cream hover:bg-red-50 text-chocoLight hover:text-red-600 text-xs font-medium border border-berry/15 transition-colors">
+                        Выйти
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Панель действий -->
+        <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-berry/15 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-serif-title text-2xl font-bold text-choco">Каталог десертов</h2>
+                    <p id="status-subtitle" class="text-xs text-chocoLight">Загрузка данных...</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button onclick="openEditModal(-1)" class="px-4 py-2.5 rounded-full bg-blush hover:bg-berry/20 text-berryDark text-xs font-semibold transition-colors">
+                        + Добавить товар
+                    </button>
+                    <button onclick="saveAllToServer()" id="save-all-btn" class="px-5 py-2.5 rounded-full bg-berryDark hover:bg-berry text-white text-xs font-semibold shadow-sm transition-all flex items-center gap-1.5">
+                        <span>💾 Сохранить на сайт</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Предупреждение если KV ещё не привязан -->
+            <div id="kv-warning" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-900 leading-relaxed">
+                <strong>Внимание:</strong> База данных Cloudflare KV ещё не заполнена (сейчас показан стартовый шаблон из кода). Нажмите <strong>«💾 Сохранить на сайт»</strong>, чтобы записать каталог в облако — после этого все правки будут мгновенно появляться на <code>zefir-olka.ru</code>.
+            </div>
+
+            <!-- Список карточек товаров -->
+            <div id="admin-products-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Рендерится через JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО РЕДАКТИРОВАНИЯ / ДОБАВЛЕНИЯ ТОВАРА -->
+    <div id="edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-choco/55 backdrop-blur-xs">
+        <div class="bg-white rounded-[24px] max-w-xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-berry/20">
+            <div class="px-6 py-4 bg-cream border-b border-berry/15 flex items-center justify-between">
+                <h3 id="modal-title" class="font-serif-title text-2xl font-bold text-choco">Редактирование товара</h3>
+                <button onclick="closeEditModal()" class="w-8 h-8 rounded-full bg-white hover:bg-blush text-choco flex items-center justify-center">✕</button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm">
+                <input type="hidden" id="edit-index">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-chocoLight mb-1">Категория *</label>
+                        <select id="edit-category" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-berry/20 text-sm text-choco">
+                            <option value="zefir">☁️ Натуральный зефир</option>
+                            <option value="cupcakes">🧁 Капкейки с начинкой</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-chocoLight mb-1">Плашка (бейдж) на фото</label>
+                        <input type="text" id="edit-badge" placeholder="Например: Хит • 10 двойных" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-berry/20 text-sm text-choco">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-chocoLight mb-1">Название товара *</label>
+                    <input type="text" id="edit-title" placeholder="Например: Набор 10 двойных зефирок" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-berry/20 text-sm text-choco">
+                </div>
+
+                <!-- Блок цены или вариантов -->
+                <div class="bg-cream/70 p-4 rounded-2xl border border-berry/15 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-semibold text-choco">Варианты вкусов / комплектации</label>
+                        <button type="button" onclick="addVariantRow()" class="text-xs font-semibold text-berryDark hover:underline">+ Добавить вариант</button>
+                    </div>
+
+                    <div id="simple-price-box">
+                        <label class="block text-xs text-chocoLight mb-1">Базовая цена (₽) *</label>
+                        <input type="number" id="edit-price" placeholder="500" class="w-full px-3.5 py-2 rounded-xl bg-white border border-berry/20 text-sm text-choco">
+                    </div>
+
+                    <div id="variants-list" class="space-y-2">
+                        <!-- Строки вариантов (название + цена) -->
+                    </div>
+                </div>
+
+                <!-- Галерея фотографий -->
+                <div class="bg-cream/70 p-4 rounded-2xl border border-berry/15 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="text-xs font-semibold text-choco">Фотографии товара (галерея)</label>
+                        <label class="cursor-pointer px-3 py-1.5 rounded-full bg-berryDark hover:bg-berry text-white text-xs font-semibold transition-colors">
+                            <span id="upload-btn-label">📷 Загрузить фото</span>
+                            <input type="file" accept="image/*" multiple onchange="handlePhotoUpload(event)" class="hidden">
+                        </label>
+                    </div>
+                    <p class="text-[11px] text-chocoLight">Можно загрузить фото прямо с телефона (сжимается автоматически) или указать путь к файлу в папке <code>images/...</code></p>
+
+                    <div id="edit-images-list" class="space-y-2">
+                        <!-- Список фото -->
+                    </div>
+                    <button type="button" onclick="addImageUrlRow('')" class="text-xs font-medium text-berryDark hover:underline">+ Добавить ссылку / путь вручную</button>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-chocoLight mb-1">Краткое описание для карточки</label>
+                    <textarea id="edit-short-desc" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-berry/20 text-xs text-choco"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-chocoLight mb-1">Подробное описание (в окне «Фото и состав»)</label>
+                    <textarea id="edit-full-desc" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-berry/20 text-xs text-choco"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-chocoLight mb-1">Состав</label>
+                    <input type="text" id="edit-ingredients" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-berry/20 text-xs text-choco">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-chocoLight mb-1">Упаковка</label>
+                    <input type="text" id="edit-packaging" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-berry/20 text-xs text-choco">
+                </div>
+
+                <div class="flex items-center gap-2.5 pt-1">
+                    <input type="checkbox" id="edit-hidden" class="w-4 h-4 accent-berryDark rounded">
+                    <label for="edit-hidden" class="text-xs font-medium text-choco cursor-pointer">Скрыть товар с витрины (временно нет в наличии)</label>
+                </div>
+            </div>
+
+            <div class="px-6 py-4 bg-cream border-t border-berry/15 flex items-center justify-end gap-3">
+                <button type="button" onclick="closeEditModal()" class="px-5 py-2.5 rounded-full bg-white text-choco text-xs font-medium border border-berry/20">Отмена</button>
+                <button type="button" onclick="applyProductEdit()" class="px-6 py-2.5 rounded-full bg-berryDark hover:bg-berry text-white text-xs font-semibold shadow-sm">Применить изменения</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомление -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-choco text-white text-xs sm:text-sm px-5 py-3 rounded-full shadow-xl"></div>
+
+    <script>
+        // Стартовый шаблон (используется, если база KV ещё пуста)
+        const FALLBACK_PRODUCTS = [
+            {
+                id: 'zefir-8',
+                category: 'zefir',
+                badge: '8 двойных',
+                title: 'Набор 8 двойных зефирок',
+                shortDesc: 'Воздушный, в меру сладкий зефир на натуральном фруктово-ягодном пюре и агар-агаре. Подарочная коробка с лентой включена в стоимость.',
+                fullDesc: 'Нежный домашний зефир ручной работы из свежих натуральных ингредиентов. Идеальный сладкий комплимент к чаю или небольшой подарок, бережно упакованный в подарочную коробку с лентой.',
+                ingredients: 'Натуральное фруктово-ягодное пюре, сахар, пастеризованный яичный белок, природный агар-агар.',
+                packaging: 'Подарочная коробка с лентой (уже включена в стоимость)',
+                images: ['images/zefir-8-1.jpg'],
+                price: 500,
+                hidden: false
+            },
+            {
+                id: 'zefir-10',
+                category: 'zefir',
+                badge: 'Хит • 10 двойных',
+                title: 'Набор 10 двойных зефирок',
+                shortDesc: 'Оптимальный подарочный набор воздушного зефира на натуральном фруктово-ягодном пюре и агар-агаре в коробке с лентой.',
+                fullDesc: 'Воздушный, в меру сладкий зефир ручной работы, приготовленный с душой из натурального пюре и природного агар-агара. Упакован в красивую подарочную коробку с лентой.',
+                ingredients: 'Натуральное фруктово-ягодное пюре, сахар, пастеризованный яичный белок, природный агар-агар.',
+                packaging: 'Подарочная коробка с лентой (уже включена в стоимость)',
+                images: ['images/zefir-10-1.jpg'],
+                price: 750,
+                hidden: false
+            },
+            {
+                id: 'zefir-15',
+                category: 'zefir',
+                badge: '15 двойных',
+                title: 'Набор 15 двойных зефирок',
+                shortDesc: 'Щедрый подарочный набор нежного натурального зефира на фруктово-ягодном пюре и агар-агаре. Упаковка с лентой включена.',
+                fullDesc: 'Праздничная коробка из 15 двойных воздушных зефирок со сбалансированной сладостью и ярким вкусом натуральных ягод и фруктов.',
+                ingredients: 'Натуральное фруктово-ягодное пюре, сахар, пастеризованный яичный белок, природный агар-агар.',
+                packaging: 'Подарочная коробка с лентой (уже включена в стоимость)',
+                images: ['images/zefir-15-1.jpg'],
+                price: 1050,
+                hidden: false
+            },
+            {
+                id: 'zefir-20',
+                category: 'zefir',
+                badge: 'Большой • 20 шт.',
+                title: 'Большой набор 20 двойных зефирок',
+                shortDesc: 'Максимальный семейный или праздничный набор из 20 двойных зефирок ручной работы в подарочной коробке с лентой.',
+                fullDesc: 'Большой и эффектный набор воздушного домашнего зефира на натуральном фруктово-ягодном пюре и агар-агаре — хватит для всей семьи, гостей или поздравления коллектива.',
+                ingredients: 'Натуральное фруктово-ягодное пюре, сахар, пастеризованный яичный белок, природный агар-агар.',
+                packaging: 'Большая подарочная коробка с лентой (уже включена в стоимость)',
+                images: ['images/zefir-20-1.jpg'],
+                price: 1350,
+                hidden: false
+            },
+            {
+                id: 'cupcakes-4',
+                category: 'cupcakes',
+                badge: '170 ₽/шт. • 4 шт.',
+                title: 'Капкейки — Набор 4 шт.',
+                shortDesc: 'Нежные капкейки с начинкой и шапочкой из белоснежного белково-заварного крема. Можно выбрать один вкус или ассорти 50/50.',
+                fullDesc: '• Шоколадные с ганашем: влажный шоколадный бисквит, тягучий шоколадный ганаш на 33% сливках внутри и воздушная шапочка из белоснежного белково-заварного крема.
+• Ванильные с крем-чизом: нежный ароматный ванильный бисквит, сливочная начинка из творожного сыра со сливками внутри и воздушная шапочка из белоснежного белково-заварного крема.',
+                ingredients: 'Бисквит (мука, яйца, сахар, молоко, сливки 33%, творожный сыр/какао), белково-заварной крем.',
+                packaging: 'Подарочная коробка с лентой (уже включена в стоимость)',
+                images: ['images/cupcakes-4-1.jpg', 'images/cupcakes-4-2.jpg', 'images/cupcakes-4-3.jpg'],
+                variants: [
+                    { label: 'Ассорти 50/50', price: 680 },
+                    { label: 'Шоколадные с ганашем', price: 680 },
+                    { label: 'Ванильные с крем-чизом', price: 680 }
+                ],
+                hidden: false
+            },
+            {
+                id: 'cupcakes-6',
+                category: 'cupcakes',
+                badge: 'Хит • 6 шт.',
+                title: 'Капкейки — Набор 6 шт.',
+                shortDesc: 'Набор из 6 капкейков с тягучим шоколадным ганашем или сливочным крем-чизом внутри и белково-заварным кремом.',
+                fullDesc: '• Шоколадные с ганашем: влажный шоколадный бисквит, тягучий шоколадный ганаш на 33% сливках внутри и воздушная шапочка из белоснежного белково-заварного крема.
+• Ванильные с крем-чизом: нежный ароматный ванильный бисквит, сливочная начинка из творожного сыра со сливками внутри и воздушная шапочка из белоснежного белково-заварного крема.',
+                ingredients: 'Бисквит (мука, яйца, сахар, молоко, сливки 33%, творожный сыр/какао), белково-заварной крем.',
+                packaging: 'Подарочная коробка с лентой (уже включена в стоимость)',
+                images: ['images/cupcakes-6-1.jpg', 'images/cupcakes-6-2.jpg', 'images/cupcakes-6-3.jpg'],
+                variants: [
+                    { label: 'Ассорти 50/50', price: 1020 },
+                    { label: 'Шоколадные с ганашем', price: 1020 },
+                    { label: 'Ванильные с крем-чизом', price: 1020 }
+                ],
+                hidden: false
+            },
+            {
+                id: 'cupcakes-9',
+                category: 'cupcakes',
+                badge: 'Большой • 9 шт.',
+                title: 'Капкейки — Набор 9 шт.',
+                shortDesc: 'Большой подарочный набор из 9 капкейков (170 ₽/шт.) с начинкой внутри и воздушной кремовой шапочкой. Коробка с лентой включена.',
+                fullDesc: '• Шоколадные с ганашем: влажный шоколадный бисквит, тягучий шоколадный ганаш на 33% сливках внутри и воздушная шапочка из белоснежного белково-заварного крема.
+• Ванильные с крем-чизом: нежный ароматный ванильный бисквит, сливочная начинка из творожного сыра со сливками внутри и воздушная шапочка из белоснежного белково-заварного крема.',
+                ingredients: 'Бисквит (мука, яйца, сахар, молоко, сливки 33%, творожный сыр/какао), белково-заварной крем.',
+                packaging: 'Большая подарочная коробка с лентой (уже включена в стоимость)',
+                images: ['images/cupcakes-9-1.jpg', 'images/cupcakes-9-2.jpg', 'images/cupcakes-9-3.jpg'],
+                variants: [
+                    { label: 'Ассорти 50/50', price: 1530 },
+                    { label: 'Шоколадные с ганашем', price: 1530 },
+                    { label: 'Ванильные с крем-чизом', price: 1530 }
+                ],
+                hidden: false
+            }
+        ];
+
+        let adminToken = sessionStorage.getItem('zefirolka_admin_token') || '';
+        let products = [];
+        let hasUnsavedChanges = false;
+        let tempImages = [];
+        let tempVariants = [];
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            setTimeout(() => el.classList.add('hidden'), 3200);
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const pwd = document.getElementById('admin-password-input').value.trim();
+            const errEl = document.getElementById('login-error');
+            const btn = document.getElementById('login-btn');
+            errEl.classList.add('hidden');
+            btn.disabled = true;
+            btn.textContent = 'Проверка...';
+
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password: pwd })
+                });
+                const data = await res.json();
+                if (res.ok && data.ok) {
+                    adminToken = pwd;
+                    sessionStorage.setItem('zefirolka_admin_token', pwd);
+                    openDashboard();
+                } else {
+                    errEl.textContent = data.error || 'Неверный пароль';
+                    errEl.classList.remove('hidden');
+                }
+            } catch (err) {
+                errEl.textContent = 'Ошибка соединения с сервером Workers';
+                errEl.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Войти в панель управления';
+            }
+        }
+
+        function logout() {
+            adminToken = '';
+            sessionStorage.removeItem('zefirolka_admin_token');
+            document.getElementById('admin-app').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+        }
+
+        async function openDashboard() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('admin-app').classList.remove('hidden');
+            await loadProducts();
+        }
+
+        async function loadProducts() {
+            const sub = document.getElementById('status-subtitle');
+            const warn = document.getElementById('kv-warning');
+            try {
+                const res = await fetch('/api/products?t=' + Date.now());
+                const data = await res.json();
+                if (Array.isArray(data) && data.length > 0) {
+                    products = data;
+                    warn.classList.add('hidden');
+                    sub.textContent = `Синхронизировано с сайтом • Позиций в базе: ${products.length}`;
+                } else {
+                    products = JSON.parse(JSON.stringify(FALLBACK_PRODUCTS));
+                    warn.classList.remove('hidden');
+                    sub.textContent = `Загружен базовый каталог (${products.length} поз.) — нажмите «Сохранить на сайт»`;
+                }
+            } catch (e) {
+                products = JSON.parse(JSON.stringify(FALLBACK_PRODUCTS));
+                warn.classList.remove('hidden');
+                sub.textContent = 'Локальный режим (проверьте привязку KV в Cloudflare)';
+            }
+            renderAdminList();
+        }
+
+        function renderAdminList() {
+            const list = document.getElementById('admin-products-list');
+            list.innerHTML = '';
+
+            products.forEach((p, idx) => {
+                const imgs = Array.isArray(p.images) && p.images.length > 0 ? p.images : (p.image ? [p.image] : ['https://placehold.co/200x200/F9E6E9/B55464?text=Фото']);
+                const priceLabel = p.variants && p.variants.length > 0
+                    ? `от ${Math.min(...p.variants.map(v => v.price))} ₽ (${p.variants.length} вар.)`
+                    : `${p.price} ₽`;
+
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-2xl p-4 border ${p.hidden ? 'border-gray-200 opacity-65' : 'border-berry/15'} shadow-2xs flex gap-3.5 items-start`;
+                card.innerHTML = `
+                    <img src="${imgs[0]}" alt="${p.title}" class="w-20 h-20 rounded-xl object-cover bg-creamDark shrink-0" onerror="this.src='https://placehold.co/200x200/F9E6E9/B55464?text=Нет+фото'">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-1.5 flex-wrap mb-1">
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${p.category === 'zefir' ? 'bg-blush text-berryDark' : 'bg-creamDark text-choco'}">
+                                ${p.category === 'zefir' ? 'Зефир' : 'Капкейки'}
+                            </span>
+                            ${p.hidden ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-gray-200 text-gray-700">Скрыт</span>' : ''}
+                            <span class="text-[10px] text-chocoLight">Фото: ${imgs.length} шт.</span>
+                        </div>
+                        <h3 class="font-bold text-sm text-choco truncate">${p.title}</h3>
+                        <p class="text-xs font-semibold text-berryDark mt-0.5">${priceLabel}</p>
+
+                        <div class="flex items-center gap-2 mt-3 flex-wrap">
+                            <button onclick="openEditModal(${idx})" class="px-3 py-1.5 rounded-lg bg-cream hover:bg-blush text-choco text-xs font-semibold border border-berry/20 transition-colors">
+                                ✏️ Изменить
+                            </button>
+                            <button onclick="toggleHidden(${idx})" class="px-2.5 py-1.5 rounded-lg bg-cream hover:bg-creamDark text-chocoLight text-xs font-medium border border-berry/15">
+                                ${p.hidden ? '👁️ Показать' : '🙈 Скрыть'}
+                            </button>
+                            <button onclick="moveProduct(${idx}, -1)" title="Вверх" class="px-2 py-1.5 rounded-lg bg-cream text-chocoLight text-xs border border-berry/15">↑</button>
+                            <button onclick="moveProduct(${idx}, 1)" title="Вниз" class="px-2 py-1.5 rounded-lg bg-cream text-chocoLight text-xs border border-berry/15">↓</button>
+                            <button onclick="deleteProduct(${idx})" title="Удалить" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs">🗑️</button>
+                        </div>
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function markDirty() {
+            hasUnsavedChanges = true;
+            const btn = document.getElementById('save-all-btn');
+            btn.classList.add('ring-4', 'ring-berry/35');
+            btn.innerHTML = '<span>💾 Сохранить изменения *</span>';
+        }
+
+        function toggleHidden(idx) {
+            products[idx].hidden = !products[idx].hidden;
+            markDirty();
+            renderAdminList();
+        }
+
+        function moveProduct(idx, dir) {
+            const target = idx + dir;
+            if (target < 0 || target >= products.length) return;
+            const tmp = products[idx];
+            products[idx] = products[target];
+            products[target] = tmp;
+            markDirty();
+            renderAdminList();
+        }
+
+        function deleteProduct(idx) {
+            if (!confirm(`Удалить «${products[idx].title}» из каталога?`)) return;
+            products.splice(idx, 1);
+            markDirty();
+            renderAdminList();
+        }
+
+        // --- МОДАЛКА РЕДАКТИРОВАНИЯ ---
+        function openEditModal(idx) {
+            document.getElementById('edit-index').value = idx;
+            const isNew = idx === -1;
+            document.getElementById('modal-title').textContent = isNew ? 'Новый десерт' : 'Редактирование товара';
+
+            const p = isNew ? {
+                id: 'item-' + Date.now(),
+                category: 'zefir',
+                badge: '',
+                title: '',
+                shortDesc: '',
+                fullDesc: '',
+                ingredients: 'Натуральное фруктово-ягодное пюре, сахар, пастеризованный яичный белок, природный агар-агар.',
+                packaging: 'Подарочная коробка с лентой (уже включена в стоимость)',
+                images: [],
+                price: 500,
+                variants: [],
+                hidden: false
+            } : JSON.parse(JSON.stringify(products[idx]));
+
+            document.getElementById('edit-category').value = p.category || 'zefir';
+            document.getElementById('edit-badge').value = p.badge || '';
+            document.getElementById('edit-title').value = p.title || '';
+            document.getElementById('edit-price').value = p.price || 0;
+            document.getElementById('edit-short-desc').value = p.shortDesc || '';
+            document.getElementById('edit-full-desc').value = p.fullDesc || '';
+            document.getElementById('edit-ingredients').value = p.ingredients || '';
+            document.getElementById('edit-packaging').value = p.packaging || '';
+            document.getElementById('edit-hidden').checked = !!p.hidden;
+
+            tempVariants = Array.isArray(p.variants) ? p.variants : [];
+            tempImages = Array.isArray(p.images) ? [...p.images] : (p.image ? [p.image] : []);
+
+            renderVariantsEditor();
+            renderImagesEditor();
+
+            const modal = document.getElementById('edit-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeEditModal() {
+            const modal = document.getElementById('edit-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderVariantsEditor() {
+            const box = document.getElementById('variants-list');
+            const simpleBox = document.getElementById('simple-price-box');
+            box.innerHTML = '';
+
+            if (tempVariants.length > 0) {
+                simpleBox.classList.add('hidden');
+            } else {
+                simpleBox.classList.remove('hidden');
+            }
+
+            tempVariants.forEach((v, i) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center gap-2';
+                row.innerHTML = `
+                    <input type="text" value="${v.label}" oninput="tempVariants[${i}].label = this.value" placeholder="Вкус (напр. Ассорти)" class="flex-1 px-3 py-2 rounded-xl bg-white border border-berry/20 text-xs">
+                    <input type="number" value="${v.price}" oninput="tempVariants[${i}].price = Number(this.value)" placeholder="Цена" class="w-24 px-3 py-2 rounded-xl bg-white border border-berry/20 text-xs">
+                    <button type="button" onclick="removeVariantRow(${i})" class="px-2.5 py-2 rounded-xl bg-red-50 text-red-600 text-xs">✕</button>
+                `;
+                box.appendChild(row);
+            });
+        }
+
+        function addVariantRow() {
+            const basePrice = Number(document.getElementById('edit-price').value) || 680;
+            tempVariants.push({ label: 'Новый вкус', price: basePrice });
+            renderVariantsEditor();
+        }
+
+        function removeVariantRow(i) {
+            tempVariants.splice(i, 1);
+            renderVariantsEditor();
+        }
+
+        function renderImagesEditor() {
+            const box = document.getElementById('edit-images-list');
+            box.innerHTML = '';
+            tempImages.forEach((url, i) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center gap-2 bg-white p-2 rounded-xl border border-berry/15';
+                row.innerHTML = `
+                    <img src="${url}" class="w-10 h-10 rounded-lg object-cover bg-creamDark shrink-0" onerror="this.src='https://placehold.co/80x80/F9E6E9/B55464?text=Фото'">
+                    <input type="text" value="${url}" oninput="tempImages[${i}] = this.value" placeholder="images/photo.jpg или /uploads/..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-cream text-xs text-choco">
+                    <button type="button" onclick="removeImageRow(${i})" class="px-2 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs">✕</button>
+                `;
+                box.appendChild(row);
+            });
+        }
+
+        function addImageUrlRow(url) {
+            tempImages.push(url);
+            renderImagesEditor();
+        }
+
+        function removeImageRow(i) {
+            tempImages.splice(i, 1);
+            renderImagesEditor();
+        }
+
+        // Сжатие фото на клиенте перед загрузкой в Cloudflare KV (быстро и экономит трафик)
+        function compressImageFile(file, maxWidth = 1200, quality = 0.84) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxWidth) {
+                            h = Math.round((h * maxWidth) / w);
+                            w = maxWidth;
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        canvas.toBlob((blob) => {
+                            resolve(blob || file);
+                        }, 'image/jpeg', quality);
+                    };
+                    img.onerror = () => resolve(file);
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handlePhotoUpload(event) {
+            const files = Array.from(event.target.files || []);
+            if (files.length === 0) return;
+
+            const label = document.getElementById('upload-btn-label');
+            label.textContent = '⏳ Загрузка...';
+
+            try {
+                for (const file of files) {
+                    const compressedBlob = await compressImageFile(file);
+                    const fd = new FormData();
+                    fd.append('file', compressedBlob, file.name.replace(/\.[^.]+$/, '.jpg'));
+
+                    const res = await fetch('/api/upload', {
+                        method: 'POST',
+                        headers: { 'Authorization': `Bearer ${adminToken}` },
+                        body: fd
+                    });
+                    const data = await res.json();
+                    if (res.ok && data.ok && data.url) {
+                        tempImages.push(data.url);
+                    } else {
+                        showToast(data.error || 'Ошибка загрузки фото');
+                    }
+                }
+                renderImagesEditor();
+                showToast('Фото загружено в галерею ✓');
+            } catch (err) {
+                showToast('Ошибка сети при загрузке фото');
+            } finally {
+                label.textContent = '📷 Загрузить фото';
+                event.target.value = '';
+            }
+        }
+
+        function applyProductEdit() {
+            const idx = Number(document.getElementById('edit-index').value);
+            const title = document.getElementById('edit-title').value.trim();
+            if (!title) {
+                alert('Укажите название товара');
+                return;
+            }
+
+            const cleanImages = tempImages.map(s => s.trim()).filter(Boolean);
+            const cleanVariants = tempVariants.filter(v => v.label.trim());
+
+            const updated = {
+                id: idx === -1 ? 'item-' + Date.now() : products[idx].id,
+                category: document.getElementById('edit-category').value,
+                badge: document.getElementById('edit-badge').value.trim(),
+                title,
+                shortDesc: document.getElementById('edit-short-desc').value.trim(),
+                fullDesc: document.getElementById('edit-full-desc').value.trim(),
+                ingredients: document.getElementById('edit-ingredients').value.trim(),
+                packaging: document.getElementById('edit-packaging').value.trim(),
+                images: cleanImages,
+                hidden: document.getElementById('edit-hidden').checked
+            };
+
+            if (cleanVariants.length > 0) {
+                updated.variants = cleanVariants;
+            } else {
+                updated.price = Number(document.getElementById('edit-price').value) || 0;
+            }
+
+            if (idx === -1) {
+                products.push(updated);
+            } else {
+                products[idx] = updated;
+            }
+
+            closeEditModal();
+            markDirty();
+            renderAdminList();
+            showToast('Карточка обновлена. Нажмите «Сохранить на сайт»');
+        }
+
+        async function saveAllToServer() {
+            const btn = document.getElementById('save-all-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<span>⏳ Сохранение...</span>';
+
+            try {
+                const res = await fetch('/api/products', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${adminToken}`
+                    },
+                    body: JSON.stringify(products)
+                });
+                const data = await res.json();
+                if (res.ok && data.ok) {
+                    hasUnsavedChanges = false;
+                    btn.classList.remove('ring-4', 'ring-berry/35');
+                    document.getElementById('kv-warning').classList.add('hidden');
+                    document.getElementById('status-subtitle').textContent = `Сохранено на сайт • Позиций в базе: ${products.length}`;
+                    showToast('Все изменения опубликованы на zefir-olka.ru! 🎉');
+                } else {
+                    showToast(data.error || 'Ошибка сохранения (проверьте привязку KV)');
+                }
+            } catch (err) {
+                showToast('Не удалось связаться с сервером Workers');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<span>💾 Сохранить на сайт</span>';
+            }
+        }
+
+        if (adminToken) {
+            openDashboard();
+        }
+    </script>
+</body>
+</html>

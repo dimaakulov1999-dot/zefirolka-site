@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ЗефирОлька — Ольга Акулова • Домашние десерты на заказ</title>
     <meta name="description" content="Домашние десерты на заказ от Ольги Акуловой: нежный натуральный зефир на фруктово-ягодном пюре и капкейки с начинкой. Самовывоз из Хомутово и доставка.">
+	<link rel="icon" href="favicon.png" type="image/png">
 
     <!-- Подключение элегантных шрифтов Google Fonts: Cormorant Garamond для заголовков и Montserrat для текста -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -82,6 +83,21 @@
             background: radial-gradient(circle, rgba(217,123,138,0.16) 0%, rgba(253,249,246,0) 70%);
         }
     </style>
+	
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114769529', 'ym');
+
+    ym(114769529, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+   </script>
+   <noscript><div><img src="https://mc.yandex.ru/watch/114769529" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+   <!-- /Yandex.Metrika counter -->
+	
 </head>
 <body class="antialiased selection:bg-berry selection:text-white">
 
@@ -94,10 +110,7 @@
                 <!-- Логотип и название мастерской -->
                 <a href="#" class="flex items-center gap-3 group">
                     <div class="w-11 h-11 rounded-2xl bg-blush flex items-center justify-center text-berryDark shadow-sm group-hover:scale-105 transition-transform">
-                        <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M18 5C20.5 5 22.5 8.5 22.5 11.5C25.5 10.5 29.5 12 30.2 14.5C31 17 28 20 25.2 21C27.5 23.2 27.5 27.2 25.3 28.8C23.1 30.4 19.8 28.5 18 26C16.2 28.5 12.9 30.4 10.7 28.8C8.5 27.2 8.5 23.2 10.8 21C8 20 5 17 5.8 14.5C6.5 12 10.5 10.5 13.5 11.5C13.5 8.5 15.5 5 18 5Z" fill="#D97B8A" fill-opacity="0.22" stroke="#B55464" stroke-width="1.6"/>
-                            <circle cx="18" cy="18" r="3.5" fill="#B55464"/>
-                        </svg>
+                        <img src="images/logo.svg" alt="ЗефирОлька" class="w-7 h-7 object-contain">
                     </div>
                     <div>
                         <span class="block font-serif-title text-2xl font-bold leading-none text-choco tracking-tight">ЗефирОлька</span>
@@ -188,7 +201,7 @@
                         <div class="relative rounded-[28px] overflow-hidden bg-gradient-to-br from-blush via-[#F6DCE1] to-creamDark p-6 sm:p-8 shadow-card border border-white">
                             <div class="aspect-[4/4] rounded-[20px] overflow-hidden bg-white/70 flex items-center justify-center relative">
                                 <img 
-                                    src="https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=900&q=80" 
+                                    src="images/main-cover.jpg" 
                                     alt="Нежный натуральный зефир и капкейки ручной работы" 
                                     class="w-full h-full object-cover"
                                     onerror="this.src='https://placehold.co/800x800/F9E6E9/B55464?text=Домашние+десерты+на+заказ'"
@@ -608,18 +621,26 @@
         const MAX_CHANNEL_URL = 'https://max.ru/join/pV0X9xowz4n7GWnn9qM5GAR1dKyRQH72LrSP0ItZTxo';
         const FREE_DELIVERY_THRESHOLD = 4000;
 
-        const PRODUCTS = [
+        /**
+         * ГАЛЕРЕЯ В КАРТОЧКАХ:
+         * В каждом товаре можно указать несколько фотографий в массиве `images: [ ... ]`
+         * (например: ['images/cupcakes-6-1.jpg', 'images/cupcakes-6-2.jpg', 'images/cupcakes-6-3.jpg']).
+         * В карточке и в окне описания появятся стрелки, точки и миниатюры для перелистывания.
+         */
+        const DEFAULT_PRODUCTS = [
             // --- КАТЕГОРИЯ: НЕЖНЫЙ НАТУРАЛЬНЫЙ ЗЕФИР ---
             {
-                id: 'zefir-6',
+                id: 'zefir-8',
                 category: 'zefir',
-                badge: '6 двойных',
-                title: 'Набор 6 двойных зефирок',
+                badge: '8 двойных',
+                title: 'Набор 8 двойных зефирок',
                 shortDesc: 'Воздушный, в меру сладкий зефир на натуральном фруктово-ягодном пюре и агар-агаре. Подарочная коробка с лентой включена в стоимость.',
                 fullDesc: 'Нежный домашний зефир ручной работы из свежих натуральных ингредиентов. Идеальный сладкий комплимент к чаю или небольшой подарок, бережно упакованный в подарочную коробку с лентой.',
                 ingredients: 'Натуральное фруктово-ягодное пюре, сахар, пастеризованный яичный белок, природный агар-агар.',
                 packaging: 'Подарочная коробка с лентой (уже включена в стоимость)',
-                image: 'https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=700&q=80',
+                images: [
+                    'images/zefir-8-1.jpg'
+                ],
                 price: 500
             },
             {
@@ -631,7 +652,9 @@
                 fullDesc: 'Воздушный, в меру сладкий зефир ручной работы, приготовленный с душой из натурального пюре и природного агар-агара. Упакован в красивую подарочную коробку с лентой.',
                 ingredients: 'Натуральное фруктово-ягодное пюре, сахар, пастеризованный яичный белок, природный агар-агар.',
                 packaging: 'Подарочная коробка с лентой (уже включена в стоимость)',
-                image: 'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=700&q=80',
+                images: [
+                    'images/zefir-10-1.jpg'
+                ],
                 price: 750
             },
             {
@@ -643,7 +666,9 @@
                 fullDesc: 'Праздничная коробка из 15 двойных воздушных зефирок со сбалансированной сладостью и ярким вкусом натуральных ягод и фруктов.',
                 ingredients: 'Натуральное фруктово-ягодное пюре, сахар, пастеризованный яичный белок, природный агар-агар.',
                 packaging: 'Подарочная коробка с лентой (уже включена в стоимость)',
-                image: 'https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&w=700&q=80',
+                images: [
+                    'images/zefir-15-1.jpg'
+                ],
                 price: 1050
             },
             {
@@ -655,7 +680,9 @@
                 fullDesc: 'Большой и эффектный набор воздушного домашнего зефира на натуральном фруктово-ягодном пюре и агар-агаре — хватит для всей семьи, гостей или поздравления коллектива.',
                 ingredients: 'Натуральное фруктово-ягодное пюре, сахар, пастеризованный яичный белок, природный агар-агар.',
                 packaging: 'Большая подарочная коробка с лентой (уже включена в стоимость)',
-                image: 'https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=700&q=80',
+                images: [
+                    'images/zefir-20-1.jpg'
+                ],
                 price: 1350
             },
 
@@ -669,7 +696,11 @@
                 fullDesc: '• Шоколадные с ганашем: влажный шоколадный бисквит, тягучий шоколадный ганаш на 33% сливках внутри и воздушная шапочка из белоснежного белково-заварного крема.\n• Ванильные с крем-чизом: нежный ароматный ванильный бисквит, сливочная начинка из творожного сыра со сливками внутри и воздушная шапочка из белоснежного белково-заварного крема.',
                 ingredients: 'Бисквит (мука, яйца, сахар, молоко, сливки 33%, творожный сыр/какао), белково-заварной крем.',
                 packaging: 'Подарочная коробка с лентой (уже включена в стоимость)',
-                image: 'images/cupcakes-4.jpg',
+                images: [
+                    'images/cupcakes-4-1.jpg',
+                    'images/cupcakes-4-2.jpg',
+					'images/cupcakes-4-3.jpg'
+                ],
                 variants: [
                     { label: 'Ассорти 50/50', price: 680 },
                     { label: 'Шоколадные с ганашем', price: 680 },
@@ -685,7 +716,11 @@
                 fullDesc: '• Шоколадные с ганашем: влажный шоколадный бисквит, тягучий шоколадный ганаш на 33% сливках внутри и воздушная шапочка из белоснежного белково-заварного крема.\n• Ванильные с крем-чизом: нежный ароматный ванильный бисквит, сливочная начинка из творожного сыра со сливками внутри и воздушная шапочка из белоснежного белково-заварного крема.',
                 ingredients: 'Бисквит (мука, яйца, сахар, молоко, сливки 33%, творожный сыр/какао), белково-заварной крем.',
                 packaging: 'Подарочная коробка с лентой (уже включена в стоимость)',
-                image: 'images/cupcakes-6.jpg',
+                images: [
+                    'images/cupcakes-6-1.jpg',
+                    'images/cupcakes-6-2.jpg',
+                    'images/cupcakes-6-3.jpg'
+                ],
                 variants: [
                     { label: 'Ассорти 50/50', price: 1020 },
                     { label: 'Шоколадные с ганашем', price: 1020 },
@@ -701,7 +736,11 @@
                 fullDesc: '• Шоколадные с ганашем: влажный шоколадный бисквит, тягучий шоколадный ганаш на 33% сливках внутри и воздушная шапочка из белоснежного белково-заварного крема.\n• Ванильные с крем-чизом: нежный ароматный ванильный бисквит, сливочная начинка из творожного сыра со сливками внутри и воздушная шапочка из белоснежного белково-заварного крема.',
                 ingredients: 'Бисквит (мука, яйца, сахар, молоко, сливки 33%, творожный сыр/какао), белково-заварной крем.',
                 packaging: 'Большая подарочная коробка с лентой (уже включена в стоимость)',
-                image: 'https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=700&q=80',
+                images: [
+                    'images/cupcakes-9-1.jpg',
+                    'images/cupcakes-9-2.jpg',
+					'images/cupcakes-9-3.jpg'
+                ],
                 variants: [
                     { label: 'Ассорти 50/50', price: 1530 },
                     { label: 'Шоколадные с ганашем', price: 1530 },
@@ -711,21 +750,94 @@
         ];
 
         // =========================================================================
-        // СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+        // СОСТОЯНИЕ ПРИЛОЖЕНИЯ И СИНХРОНИЗАЦИЯ С АДМИНКОЙ (/api/products)
         // =========================================================================
+        let PRODUCTS = [...DEFAULT_PRODUCTS];
         let currentCategory = 'all';
         const selectedVariants = {};
+        const selectedImages = {}; // Индекс активного фото в галерее каждой карточки
         let cart = [];
         let deliveryMethod = 'Самовывоз из Хомутово';
+
+        function getProductImages(product) {
+            if (Array.isArray(product.images) && product.images.length > 0) {
+                return product.images;
+            }
+            if (product.image) {
+                return [product.image];
+            }
+            return ['https://placehold.co/600x450/F9E6E9/B55464?text=ЗефирОлька'];
+        }
 
         PRODUCTS.forEach(p => {
             if (p.variants && p.variants.length > 0) {
                 selectedVariants[p.id] = 0;
             }
+            selectedImages[p.id] = 0;
         });
 
         function formatPrice(num) {
             return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+        }
+
+        // Перелистывание фото в карточке каталога
+        function changeCardImage(event, productId, delta) {
+            if (event) event.stopPropagation();
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+            const imgs = getProductImages(product);
+            const current = selectedImages[productId] || 0;
+            const next = (current + delta + imgs.length) % imgs.length;
+            selectedImages[productId] = next;
+            updateCardGalleryDOM(productId);
+        }
+
+        function setCardImage(event, productId, index) {
+            if (event) event.stopPropagation();
+            selectedImages[productId] = index;
+            updateCardGalleryDOM(productId);
+        }
+
+        function updateCardGalleryDOM(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+            const imgs = getProductImages(product);
+            const activeIdx = selectedImages[productId] || 0;
+
+            const imgEl = document.getElementById(`card-img-${productId}`);
+            if (imgEl) {
+                imgEl.src = imgs[activeIdx];
+            }
+
+            const counterEl = document.getElementById(`card-counter-${productId}`);
+            if (counterEl) {
+                counterEl.textContent = `${activeIdx + 1}/${imgs.length}`;
+            }
+
+            imgs.forEach((_, idx) => {
+                const dot = document.getElementById(`card-dot-${productId}-${idx}`);
+                if (dot) {
+                    if (idx === activeIdx) {
+                        dot.className = 'w-4 h-1.5 rounded-full bg-berryDark transition-all';
+                    } else {
+                        dot.className = 'w-1.5 h-1.5 rounded-full bg-white/85 hover:bg-white transition-all';
+                    }
+                }
+            });
+        }
+
+        // Поддержка свайпа пальцем по фото в карточке на телефоне
+        let touchStartX = 0;
+        function handleCardTouchStart(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        }
+        function handleCardTouchEnd(e, productId) {
+            const touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 35) {
+                e.stopPropagation();
+                changeCardImage(null, productId, diff > 0 ? 1 : -1);
+            }
         }
 
         // =========================================================================
@@ -747,7 +859,36 @@
                 const currentPrice = hasVariants ? currentVariant.price : product.price;
                 const cartKey = hasVariants ? `${product.id}__${variantIndex}` : product.id;
 
+                const imgs = getProductImages(product);
+                const activeImgIdx = selectedImages[product.id] || 0;
+                const hasGallery = imgs.length > 1;
+
                 const cartItem = cart.find(item => item.key === cartKey);
+
+                let galleryControlsHtml = '';
+                if (hasGallery) {
+                    galleryControlsHtml = `
+                        <!-- Стрелки влево / вправо -->
+                        <button type="button" onclick="changeCardImage(event, '${product.id}', -1)" aria-label="Предыдущее фото" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-choco shadow-sm flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                        </button>
+                        <button type="button" onclick="changeCardImage(event, '${product.id}', 1)" aria-label="Следующее фото" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-choco shadow-sm flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+
+                        <!-- Счётчик фото в правом верхнем углу -->
+                        <span id="card-counter-${product.id}" class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-choco/65 text-white backdrop-blur-xs">
+                            ${activeImgIdx + 1}/${imgs.length}
+                        </span>
+
+                        <!-- Точки-индикаторы снизу -->
+                        <div class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-choco/30 backdrop-blur-xs px-2.5 py-1 rounded-full">
+                            ${imgs.map((_, idx) => `
+                                <button type="button" id="card-dot-${product.id}-${idx}" onclick="setCardImage(event, '${product.id}', ${idx})" aria-label="Фото ${idx + 1}" class="${idx === activeImgIdx ? 'w-4 h-1.5 rounded-full bg-berryDark' : 'w-1.5 h-1.5 rounded-full bg-white/85 hover:bg-white'} transition-all"></button>
+                            `).join('')}
+                        </div>
+                    `;
+                }
 
                 let variantsHtml = '';
                 if (hasVariants) {
@@ -788,9 +929,15 @@
                 const card = document.createElement('article');
                 card.className = 'bg-white rounded-[20px] overflow-hidden shadow-soft hover:shadow-card border border-berry/10 flex flex-col transition-all duration-300 animate-card';
                 card.innerHTML = `
-                    <div class="relative aspect-[4/3] bg-creamDark overflow-hidden group cursor-pointer" onclick="openProductModal('${product.id}')">
+                    <div 
+                        class="relative aspect-[4/3] bg-creamDark overflow-hidden group cursor-pointer select-none" 
+                        onclick="openProductModal('${product.id}')"
+                        ontouchstart="handleCardTouchStart(event)"
+                        ontouchend="handleCardTouchEnd(event, '${product.id}')"
+                    >
                         <img 
-                            src="${product.image}" 
+                            id="card-img-${product.id}"
+                            src="${imgs[activeImgIdx]}" 
                             alt="${product.title}" 
                             loading="lazy"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -801,6 +948,7 @@
                                 ${product.badge}
                             </span>
                         ` : ''}
+                        ${galleryControlsHtml}
                     </div>
 
                     <div class="p-5 flex-1 flex flex-col justify-between">
@@ -818,7 +966,7 @@
                             <div class="flex items-center justify-between mb-3">
                                 <span class="font-serif-title text-2xl font-bold text-choco">${formatPrice(currentPrice)}</span>
                                 <button onclick="openProductModal('${product.id}')" class="text-xs font-medium text-berryDark hover:underline">
-                                    Состав и описание
+                                    Фото и состав
                                 </button>
                             </div>
                             ${actionBtnHtml}
@@ -849,11 +997,46 @@
         });
 
         // =========================================================================
-        // МОДАЛЬНОЕ ОКНО «СОСТАВ И ОПИСАНИЕ»
+        // МОДАЛЬНОЕ ОКНО «ГАЛЕРЕЯ ОФОРМЛЕНИЯ, СОСТАВ И ОПИСАНИЕ»
         // =========================================================================
+        let modalCurrentProductId = null;
+        let modalCurrentImageIdx = 0;
+
+        function setModalImage(index) {
+            const product = PRODUCTS.find(p => p.id === modalCurrentProductId);
+            if (!product) return;
+            const imgs = getProductImages(product);
+            modalCurrentImageIdx = (index + imgs.length) % imgs.length;
+
+            const mainImg = document.getElementById('modal-main-img');
+            if (mainImg) {
+                mainImg.src = imgs[modalCurrentImageIdx];
+            }
+
+            const counter = document.getElementById('modal-img-counter');
+            if (counter) {
+                counter.textContent = `Вариант оформления ${modalCurrentImageIdx + 1} из ${imgs.length}`;
+            }
+
+            imgs.forEach((_, idx) => {
+                const thumb = document.getElementById(`modal-thumb-${idx}`);
+                if (thumb) {
+                    if (idx === modalCurrentImageIdx) {
+                        thumb.className = 'w-16 h-16 rounded-xl overflow-hidden border-2 border-berryDark ring-2 ring-berry/30 shrink-0 transition-all';
+                    } else {
+                        thumb.className = 'w-16 h-16 rounded-xl overflow-hidden border border-berry/20 opacity-70 hover:opacity-100 shrink-0 transition-all';
+                    }
+                }
+            });
+        }
+
         function openProductModal(productId) {
             const product = PRODUCTS.find(p => p.id === productId);
             if (!product) return;
+
+            modalCurrentProductId = productId;
+            const imgs = getProductImages(product);
+            modalCurrentImageIdx = selectedImages[product.id] || 0;
 
             const hasVariants = product.variants && product.variants.length > 0;
             const variantIndex = hasVariants ? (selectedVariants[product.id] || 0) : null;
@@ -862,16 +1045,41 @@
 
             const formattedFullDesc = product.fullDesc.split('\n').join('<br>');
 
+            const modalGalleryHtml = imgs.length > 1 ? `
+                <button type="button" onclick="setModalImage(modalCurrentImageIdx - 1)" aria-label="Предыдущее фото" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-choco shadow-md flex items-center justify-center transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <button type="button" onclick="setModalImage(modalCurrentImageIdx + 1)" aria-label="Следующее фото" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-choco shadow-md flex items-center justify-center transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+                <span id="modal-img-counter" class="absolute bottom-3 left-3 px-3 py-1 rounded-full text-xs font-medium bg-choco/70 text-white backdrop-blur-xs">
+                    Вариант оформления ${modalCurrentImageIdx + 1} из ${imgs.length}
+                </span>
+            ` : '';
+
+            const thumbsStripHtml = imgs.length > 1 ? `
+                <div class="flex items-center gap-2.5 px-6 sm:px-8 pt-4 overflow-x-auto no-scrollbar">
+                    ${imgs.map((src, idx) => `
+                        <button type="button" id="modal-thumb-${idx}" onclick="setModalImage(${idx})" class="${idx === modalCurrentImageIdx ? 'w-16 h-16 rounded-xl overflow-hidden border-2 border-berryDark ring-2 ring-berry/30 shrink-0 transition-all' : 'w-16 h-16 rounded-xl overflow-hidden border border-berry/20 opacity-70 hover:opacity-100 shrink-0 transition-all'}">
+                            <img src="${src}" alt="Вариант ${idx + 1}" class="w-full h-full object-cover">
+                        </button>
+                    `).join('')}
+                </div>
+            ` : '';
+
             const modalBody = document.getElementById('modal-body');
             modalBody.innerHTML = `
-                <div class="aspect-[16/10] bg-creamDark overflow-hidden">
+                <div class="relative aspect-[16/10] bg-creamDark overflow-hidden">
                     <img 
-                        src="${product.image}" 
+                        id="modal-main-img"
+                        src="${imgs[modalCurrentImageIdx]}" 
                         alt="${product.title}" 
-                        class="w-full h-full object-cover"
+                        class="w-full h-full object-cover transition-all duration-300"
                         onerror="this.src='https://placehold.co/800x500/F9E6E9/B55464?text=ЗефирОлька'"
                     >
+                    ${modalGalleryHtml}
                 </div>
+                ${thumbsStripHtml}
                 <div class="p-6 sm:p-8">
                     <div class="flex flex-wrap items-center gap-2 mb-2">
                         ${product.badge ? `<span class="px-3 py-1 rounded-full bg-blush text-berryDark text-xs font-semibold">${product.badge}</span>` : ''}
@@ -937,7 +1145,7 @@
                     title: product.title,
                     variantLabel,
                     price,
-                    image: product.image,
+                    image: getProductImages(product)[selectedImages[product.id] || 0],
                     qty: 1
                 });
             }
@@ -1237,11 +1445,79 @@
             dateInput.min = `${yyyy}-${mm}-${dd}`;
         }
 
+        function syncAllFilterBadge() {
+            const allBtn = document.querySelector('.filter-btn[data-category="all"]');
+            if (allBtn) {
+                allBtn.textContent = `Все десерты (${PRODUCTS.length})`;
+            }
+        }
+
+        async function loadCatalogFromServer() {
+            try {
+                const res = await fetch('/api/products?t=' + Date.now());
+                if (!res.ok) return;
+                const remoteProducts = await res.json();
+                if (Array.isArray(remoteProducts) && remoteProducts.length > 0) {
+                    // Оставляем только активные товары (не скрытые в админке)
+                    PRODUCTS = remoteProducts.filter(item => !item.hidden);
+                    PRODUCTS.forEach(p => {
+                        if (p.variants && p.variants.length > 0 && selectedVariants[p.id] === undefined) {
+                            selectedVariants[p.id] = 0;
+                        }
+                        if (selectedImages[p.id] === undefined) {
+                            selectedImages[p.id] = 0;
+                        }
+                    });
+                    syncAllFilterBadge();
+                    renderProducts();
+                }
+            } catch (err) {
+                // Если API ещё не подключено, сайт спокойно работает на локальном DEFAULT_PRODUCTS
+            }
+        }
+
         // Инициализация сразу после загрузки DOM
+        syncAllFilterBadge();
         renderProducts();
         updateCartUI();
         setDefaultMinDate();
         document.getElementById('current-year').textContent = new Date().getFullYear();
+        loadCatalogFromServer();
     </script>
+	<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const header = document.querySelector('header');
+    const headerHeight = header ? header.offsetHeight : 0;
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const targetId = this.getAttribute('href');
+
+        // Если это логотип с href="#", плавно прокручиваем в самый верх
+        if (targetId === '#') {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+
+        const targetElement = document.querySelector(targetId);
+
+        if (targetElement) {
+          // Отменяем стандартный переход, чтобы якорь не попал в адресную строку
+          e.preventDefault();
+
+          // Вычисляем позицию блока с отступом под липкую шапку (h-20)
+          const elementPosition = targetElement.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.scrollY - headerHeight - 16;
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  });
+</script>
 </body>
 </html>

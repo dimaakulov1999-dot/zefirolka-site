@@ -1,0 +1,13 @@
+name = "zefirolka-site"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./"
+binding = "ASSETS"
+not_found_handling = "none"
+
+# Привязка KV-хранилища (создаётся в панели Cloudflare -> Storage & Databases -> KV)
+# [[kv_namespaces]]
+# binding = "ZEFIROLKA_KV"
+# id = "ВСТАВЬТЕ_ВАШ_KV_NAMESPACE_ID"
